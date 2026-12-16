@@ -4,8 +4,8 @@ import { ChevronDown, Menu } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ArchitectureReviewButton } from "@/components/ArchitectureReviewModal";
 import BrandMark from "@/components/BrandMark";
+import AuthActions from "@/components/AuthActions";
 
 const platformItems = [
   ["NLP & Data Extraction", "Convert unstructured data into governed intelligence", "/platform/nlp-extraction"],
@@ -87,9 +87,7 @@ function NavbarShell() {
           <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} className={navLinkClass("/about")}>About</Link>
         </div>
 
-        <ArchitectureReviewButton className="hidden h-10 items-center rounded-md bg-[#4F46E5] px-4 text-sm font-semibold text-white shadow-[0_0_24px_rgba(79,70,229,0.18)] transition hover:bg-[#6359eb] sm:flex">
-          Schedule Architecture Review
-        </ArchitectureReviewButton>
+        <AuthActions />
 
         <details className="relative lg:hidden">
           <summary aria-label="Open navigation menu" className="grid size-10 cursor-pointer list-none place-items-center rounded-md border border-white/10 text-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]">
@@ -115,7 +113,7 @@ function NavbarShell() {
             <Link href="/research" aria-current={pathname === "/research" ? "page" : undefined} className={`block ${navLinkClass("/research")}`}>Research</Link>
             <Link href="/docs" aria-current={pathname === "/docs" ? "page" : undefined} className={`block ${navLinkClass("/docs")}`}>Docs</Link>
             <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} className={`block ${navLinkClass("/about")}`}>About</Link>
-            <ArchitectureReviewButton className="mt-2 block h-10 w-full rounded-md bg-[#4F46E5] px-3 text-center text-sm font-semibold">Schedule Architecture Review</ArchitectureReviewButton>
+            <AuthActions mobile />
           </div>
         </details>
       </nav>

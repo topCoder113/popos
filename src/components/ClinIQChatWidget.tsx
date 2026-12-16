@@ -24,8 +24,8 @@ const initialMessages: UIMessage[] = [
   },
 ];
 
-export default function ClinIQChatWidget() {
-  const [isOpen, setIsOpen] = useState(false);
+export default function ClinIQChatWidget({ initialOpen = false }: { initialOpen?: boolean }) {
+  const [isOpen, setIsOpen] = useState(initialOpen);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const { messages, sendMessage, status, error } = useChat({

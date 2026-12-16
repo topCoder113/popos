@@ -3,7 +3,8 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import ArchitectureReviewModal from "@/components/ArchitectureReviewModal";
 import { Analytics } from "@vercel/analytics/next";
-import ClinIQChatWidget from '@/components/ClinIQChatWidget';
+import ChatWidgetLoader from "@/components/ChatWidgetLoader";
+import AuthSessionProvider from "@/components/AuthSessionProvider";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -60,8 +61,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${jetBrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <ClinIQChatWidget />
-        {children}
+        <ChatWidgetLoader />
+        <AuthSessionProvider>{children}</AuthSessionProvider>
         <ArchitectureReviewModal />
         <Analytics />
       </body>
