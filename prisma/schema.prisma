@@ -3,7 +3,6 @@
 
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
-
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -25,6 +24,17 @@ enum MembershipStatus {
   SUSPENDED
 }
 
+enum OrganizationInvitationRole {
+  ADMIN
+  MEMBER
+}
+
+enum OrganizationInvitationStatus {
+  PENDING
+  ACCEPTED
+  REVOKED
+}
+
 model User {
   id            String    @id @default(cuid())
   name          String?
@@ -32,13 +42,15 @@ model User {
   emailVerified DateTime?
   image         String?
 
-  accounts      Account[]
-  sessions      Session[]
-  memberships   Membership[]
-  auditEvents   AuditEvent[] @relation("AuditActor")
+  accounts                        Account[]
+  sessions                        Session[]
+  memberships                     Membership[]
+  auditEvents                     AuditEvent[]             @relation("AuditActor")
+  invitedOrganizationInvitations  OrganizationInvitation[] @relation("OrganizationInvitationInvitedBy")
+  acceptedOrganizationInvitations OrganizationInvitation[] @relation("OrganizationInvitationAcceptedBy")
 
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Account {
@@ -81,14 +93,15 @@ model VerificationToken {
 }
 
 model Organization {
-  id          String       @id @default(cuid())
+  id          String                   @id @default(cuid())
   name        String
-  slug        String       @unique
+  slug        String                   @unique
   memberships Membership[]
   auditEvents AuditEvent[]
+  invitations OrganizationInvitation[]
 
-  createdAt   DateTime     @default(now())
-  updatedAt   DateTime     @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Membership {
@@ -108,6 +121,31 @@ model Membership {
   @@index([organizationId, role])
 }
 
+model OrganizationInvitation {
+  id             String                       @id @default(cuid())
+  organizationId String
+  email          String
+  role           OrganizationInvitationRole
+  tokenHash      String                       @unique
+  expiresAt      DateTime
+  status         OrganizationInvitationStatus @default(PENDING)
+  invitedById    String?
+  acceptedById   String?
+  acceptedAt     DateTime?
+  revokedAt      DateTime?
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  invitedBy    User?        @relation("OrganizationInvitationInvitedBy", fields: [invitedById], references: [id], onDelete: SetNull)
+  acceptedBy   User?        @relation("OrganizationInvitationAcceptedBy", fields: [acceptedById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([organizationId, email])
+  @@index([organizationId, status, expiresAt])
+  @@index([email, status, expiresAt])
+}
+
 model AuditEvent {
   id             String  @id @default(cuid())
   organizationId String
@@ -125,4 +163,3 @@ model AuditEvent {
   @@index([organizationId, createdAt])
   @@index([actorId])
 }
-
