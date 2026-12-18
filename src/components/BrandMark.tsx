@@ -50,8 +50,9 @@ export default function BrandMark({
         <polygon points="33,30 27,36 24,24" fill="#0E7490" />
         <polygon points="15,30 24,24 21,36" fill="#155E75" />
         <polygon points="27,36 24,38 21,36 24,24" fill="#164E63" />
-        <polyline
-          points="11,8 24,11 37,8 M3,20 13,22 19,15 24,24 29,15 35,22 45,20 M5,34 15,30 24,24 33,30 43,34 M16,45 21,36 24,24 27,36 32,45 M24,2 24,46"
+        <path
+          d="M11,8 24,11 37,8 M3,20 13,22 19,15 24,24 29,15 35,22 45,20 M5,34 15,30 24,24 33,30 43,34 M16,45 21,36 24,24 27,36 32,45 M24,2 24,46"
+          fill="none"
           stroke={isDark ? "rgba(255,255,255,0.22)" : "rgba(15,23,42,0.18)"}
           strokeWidth="0.6"
           strokeLinejoin="round"
