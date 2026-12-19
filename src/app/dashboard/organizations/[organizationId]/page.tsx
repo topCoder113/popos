@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import DashboardUnavailable from "@/components/dashboard/DashboardUnavailable";
 import OrganizationSettingsForm from "@/components/dashboard/OrganizationSettingsForm";
 import { getDashboardContext } from "@/lib/dashboard";
@@ -114,6 +115,13 @@ export default async function OrganizationDetailsPage({
           )}
         </section>
       </div>
+
+      <Link
+        href={`/dashboard/organizations/${organization.id}/team`}
+        className="mt-6 inline-flex h-11 items-center rounded-lg border border-white/10 px-5 text-sm font-medium text-slate-200 transition hover:bg-white/[0.04] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+      >
+        Manage team
+      </Link>
     </div>
   );
 }
