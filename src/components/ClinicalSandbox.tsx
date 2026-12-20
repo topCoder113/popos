@@ -394,7 +394,7 @@ export default function ClinicalSandbox({ initialScenarioId, onScenarioChange }:
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <p className="flex items-center gap-2 text-sm font-semibold text-slate-800">
             <CheckCircle2 size={16} className={extraction.isValid ? "text-emerald-600" : "text-amber-600"} />
-            Schema Validation: {extraction.isValid ? "PASSED" : "REVIEW REQUIRED"}
+            Demonstration shape check: {extraction.isValid ? "PASSED" : "REVIEW REQUIRED"}
           </p>
           <p className="text-sm text-slate-500">Extracted Entities: <span className="font-semibold text-slate-800">{extractedCount}</span></p>
         </div>

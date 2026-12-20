@@ -230,6 +230,63 @@ export type EnumOrganizationInvitationStatusWithAggregatesFilter<$PrismaModel = 
   _max?: Prisma.NestedEnumOrganizationInvitationStatusFilter<$PrismaModel>
 }
 
+export type IntFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  notIn?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedIntFilter<$PrismaModel> | number
+}
+
+export type IntWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  notIn?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedIntWithAggregatesFilter<$PrismaModel> | number
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _avg?: Prisma.NestedFloatFilter<$PrismaModel>
+  _sum?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedIntFilter<$PrismaModel>
+  _max?: Prisma.NestedIntFilter<$PrismaModel>
+}
+
+export type EnumDocumentUploadIntentStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.DocumentUploadIntentStatus | Prisma.EnumDocumentUploadIntentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.DocumentUploadIntentStatus[] | Prisma.ListEnumDocumentUploadIntentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DocumentUploadIntentStatus[] | Prisma.ListEnumDocumentUploadIntentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDocumentUploadIntentStatusFilter<$PrismaModel> | $Enums.DocumentUploadIntentStatus
+}
+
+export type BoolFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean
+}
+
+export type EnumDocumentUploadIntentStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.DocumentUploadIntentStatus | Prisma.EnumDocumentUploadIntentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.DocumentUploadIntentStatus[] | Prisma.ListEnumDocumentUploadIntentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DocumentUploadIntentStatus[] | Prisma.ListEnumDocumentUploadIntentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDocumentUploadIntentStatusWithAggregatesFilter<$PrismaModel> | $Enums.DocumentUploadIntentStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumDocumentUploadIntentStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumDocumentUploadIntentStatusFilter<$PrismaModel>
+}
+
+export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedBoolFilter<$PrismaModel>
+  _max?: Prisma.NestedBoolFilter<$PrismaModel>
+}
+
 export type JsonNullableFilter<$PrismaModel = never> =
 | Prisma.PatchUndefined<
     Prisma.Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
@@ -508,6 +565,63 @@ export type NestedEnumOrganizationInvitationStatusWithAggregatesFilter<$PrismaMo
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumOrganizationInvitationStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumOrganizationInvitationStatusFilter<$PrismaModel>
+}
+
+export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  notIn?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedIntWithAggregatesFilter<$PrismaModel> | number
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _avg?: Prisma.NestedFloatFilter<$PrismaModel>
+  _sum?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedIntFilter<$PrismaModel>
+  _max?: Prisma.NestedIntFilter<$PrismaModel>
+}
+
+export type NestedFloatFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>
+  notIn?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>
+  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedFloatFilter<$PrismaModel> | number
+}
+
+export type NestedEnumDocumentUploadIntentStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.DocumentUploadIntentStatus | Prisma.EnumDocumentUploadIntentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.DocumentUploadIntentStatus[] | Prisma.ListEnumDocumentUploadIntentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DocumentUploadIntentStatus[] | Prisma.ListEnumDocumentUploadIntentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDocumentUploadIntentStatusFilter<$PrismaModel> | $Enums.DocumentUploadIntentStatus
+}
+
+export type NestedBoolFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean
+}
+
+export type NestedEnumDocumentUploadIntentStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.DocumentUploadIntentStatus | Prisma.EnumDocumentUploadIntentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.DocumentUploadIntentStatus[] | Prisma.ListEnumDocumentUploadIntentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DocumentUploadIntentStatus[] | Prisma.ListEnumDocumentUploadIntentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDocumentUploadIntentStatusWithAggregatesFilter<$PrismaModel> | $Enums.DocumentUploadIntentStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumDocumentUploadIntentStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumDocumentUploadIntentStatusFilter<$PrismaModel>
+}
+
+export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedBoolFilter<$PrismaModel>
+  _max?: Prisma.NestedBoolFilter<$PrismaModel>
 }
 
 export type NestedJsonNullableFilter<$PrismaModel = never> =

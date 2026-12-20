@@ -6,7 +6,7 @@ import { useState } from "react";
 const faqs = [
   {
     question: "Will clinIQ execute a BAA?",
-    answer: "Yes. For covered-entity and business-associate workflows, clinIQ supports HIPAA-ready architecture and a mutual Business Associate Agreement covering the approved data-processing scope.",
+    answer: "A Business Associate Agreement may be available for an approved deployment and covered-data scope. Availability and terms require contractual authorization and review; no BAA should be assumed until executed.",
   },
   {
     question: "Where can I review your sub-processors?",
@@ -14,7 +14,7 @@ const faqs = [
   },
   {
     question: "How often do you conduct penetration testing?",
-    answer: "Independent penetration testing is performed on at least an annual cadence, with additional testing after material architecture or application changes.",
+    answer: "Testing cadence and scope depend on the deployment and contractual arrangement. Requests for current security review evidence should identify the relevant environment and report date.",
   },
   {
     question: "Where are models hosted?",

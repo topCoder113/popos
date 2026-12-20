@@ -18,7 +18,7 @@ const industries = [
       alt: "Bright, empty clinical ward with patient beds and medical equipment",
       caption: ["CLINICAL SYSTEMS • FHIR R4", "SOURCE-LINKED EXTRACTION"],
     },
-    metrics: [["98.2%", "Extraction confidence"], ["FHIR R4", "Standards-native"], ["Human-in-loop", "Clinical review"]],
+    metrics: [["Standards", "FHIR R4"], ["Evidence", "Source-linked"], ["Human", "Review boundary"]],
   },
   {
     id: "enterprise",

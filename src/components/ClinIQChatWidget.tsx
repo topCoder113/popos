@@ -7,7 +7,7 @@ import { MessageSquare, X, Send, ShieldCheck, Sparkles, ArrowUpRight } from 'luc
 
 const STARTER_PROMPTS = [
   'How does HL7 FHIR R4 extraction work?',
-  'Explain your Zero-Data-Retention & VPC setup',
+  'Explain deployment-specific retention & VPC options',
   'What are your p95 latency and fidelity metrics?',
 ];
 
@@ -54,7 +54,7 @@ export default function ClinIQChatWidget({ initialOpen = false }: { initialOpen?
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-950/70 px-2 py-0.5 text-[10px] font-medium text-emerald-400">
                   <ShieldCheck className="h-3 w-3" />
-                  ZDR • HIPAA-Ready
+                  Architecture review
                 </span>
               </div>
               <p className="text-[11px] text-slate-400">

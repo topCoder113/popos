@@ -404,6 +404,8 @@ export const ModelName = {
   Organization: 'Organization',
   Membership: 'Membership',
   OrganizationInvitation: 'OrganizationInvitation',
+  Document: 'Document',
+  DocumentUploadIntent: 'DocumentUploadIntent',
   AuditEvent: 'AuditEvent'
 } as const
 
@@ -420,7 +422,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "account" | "session" | "verificationToken" | "organization" | "membership" | "organizationInvitation" | "auditEvent"
+    modelProps: "user" | "account" | "session" | "verificationToken" | "organization" | "membership" | "organizationInvitation" | "document" | "documentUploadIntent" | "auditEvent"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -942,6 +944,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Document: {
+      payload: Prisma.$DocumentPayload<ExtArgs>
+      fields: Prisma.DocumentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DocumentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DocumentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentPayload>
+        }
+        findFirst: {
+          args: Prisma.DocumentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DocumentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentPayload>
+        }
+        findMany: {
+          args: Prisma.DocumentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentPayload>[]
+        }
+        create: {
+          args: Prisma.DocumentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentPayload>
+        }
+        createMany: {
+          args: Prisma.DocumentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DocumentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentPayload>[]
+        }
+        delete: {
+          args: Prisma.DocumentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentPayload>
+        }
+        update: {
+          args: Prisma.DocumentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentPayload>
+        }
+        deleteMany: {
+          args: Prisma.DocumentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DocumentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DocumentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentPayload>[]
+        }
+        upsert: {
+          args: Prisma.DocumentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentPayload>
+        }
+        aggregate: {
+          args: Prisma.DocumentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDocument>
+        }
+        groupBy: {
+          args: Prisma.DocumentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DocumentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DocumentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DocumentCountAggregateOutputType> | number
+        }
+      }
+    }
+    DocumentUploadIntent: {
+      payload: Prisma.$DocumentUploadIntentPayload<ExtArgs>
+      fields: Prisma.DocumentUploadIntentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DocumentUploadIntentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentUploadIntentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DocumentUploadIntentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentUploadIntentPayload>
+        }
+        findFirst: {
+          args: Prisma.DocumentUploadIntentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentUploadIntentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DocumentUploadIntentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentUploadIntentPayload>
+        }
+        findMany: {
+          args: Prisma.DocumentUploadIntentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentUploadIntentPayload>[]
+        }
+        create: {
+          args: Prisma.DocumentUploadIntentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentUploadIntentPayload>
+        }
+        createMany: {
+          args: Prisma.DocumentUploadIntentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DocumentUploadIntentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentUploadIntentPayload>[]
+        }
+        delete: {
+          args: Prisma.DocumentUploadIntentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentUploadIntentPayload>
+        }
+        update: {
+          args: Prisma.DocumentUploadIntentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentUploadIntentPayload>
+        }
+        deleteMany: {
+          args: Prisma.DocumentUploadIntentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DocumentUploadIntentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DocumentUploadIntentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentUploadIntentPayload>[]
+        }
+        upsert: {
+          args: Prisma.DocumentUploadIntentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentUploadIntentPayload>
+        }
+        aggregate: {
+          args: Prisma.DocumentUploadIntentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDocumentUploadIntent>
+        }
+        groupBy: {
+          args: Prisma.DocumentUploadIntentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DocumentUploadIntentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DocumentUploadIntentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DocumentUploadIntentCountAggregateOutputType> | number
+        }
+      }
+    }
     AuditEvent: {
       payload: Prisma.$AuditEventPayload<ExtArgs>
       fields: Prisma.AuditEventFieldRefs
@@ -1148,6 +1298,46 @@ export const OrganizationInvitationScalarFieldEnum = {
 export type OrganizationInvitationScalarFieldEnum = (typeof OrganizationInvitationScalarFieldEnum)[keyof typeof OrganizationInvitationScalarFieldEnum]
 
 
+export const DocumentScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  uploadedById: 'uploadedById',
+  fileName: 'fileName',
+  storageObjectPath: 'storageObjectPath',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  uploadedAt: 'uploadedAt',
+  deletedAt: 'deletedAt',
+  deletedById: 'deletedById'
+} as const
+
+export type DocumentScalarFieldEnum = (typeof DocumentScalarFieldEnum)[keyof typeof DocumentScalarFieldEnum]
+
+
+export const DocumentUploadIntentScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  initiatedById: 'initiatedById',
+  documentId: 'documentId',
+  finalizedDocumentId: 'finalizedDocumentId',
+  storageObjectPath: 'storageObjectPath',
+  fileName: 'fileName',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  status: 'status',
+  createdAt: 'createdAt',
+  expiresAt: 'expiresAt',
+  finalizedAt: 'finalizedAt',
+  cleanupRequired: 'cleanupRequired',
+  cleanupAttemptAt: 'cleanupAttemptAt',
+  cleanupAttemptCount: 'cleanupAttemptCount',
+  failureCode: 'failureCode',
+  cleanupErrorCode: 'cleanupErrorCode'
+} as const
+
+export type DocumentUploadIntentScalarFieldEnum = (typeof DocumentUploadIntentScalarFieldEnum)[keyof typeof DocumentUploadIntentScalarFieldEnum]
+
+
 export const AuditEventScalarFieldEnum = {
   id: 'id',
   organizationId: 'organizationId',
@@ -1304,6 +1494,27 @@ export type EnumOrganizationInvitationStatusFieldRefInput<$PrismaModel> = FieldR
  * Reference to a field of type 'OrganizationInvitationStatus[]'
  */
 export type ListEnumOrganizationInvitationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrganizationInvitationStatus[]'>
+
+
+
+/**
+ * Reference to a field of type 'DocumentUploadIntentStatus'
+ */
+export type EnumDocumentUploadIntentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DocumentUploadIntentStatus'>
+
+
+
+/**
+ * Reference to a field of type 'DocumentUploadIntentStatus[]'
+ */
+export type ListEnumDocumentUploadIntentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DocumentUploadIntentStatus[]'>
+
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
 
 
 
@@ -1492,6 +1703,8 @@ export type GlobalOmitConfig = {
   organization?: Prisma.OrganizationOmit
   membership?: Prisma.MembershipOmit
   organizationInvitation?: Prisma.OrganizationInvitationOmit
+  document?: Prisma.DocumentOmit
+  documentUploadIntent?: Prisma.DocumentUploadIntentOmit
   auditEvent?: Prisma.AuditEventOmit
 }
 

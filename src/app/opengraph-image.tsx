@@ -56,7 +56,7 @@ export default function OpenGraphImage() {
         </div>
 
         <div style={{ display: "flex", gap: "12px" }}>
-          {["HL7 FHIR R4", "SOC 2 Type II Aligned", "HIPAA-Ready"].map((badge) => (
+          {["HL7 FHIR R4", "Standards-based workflows", "Deployment review"].map((badge) => (
             <div
               key={badge}
               style={{

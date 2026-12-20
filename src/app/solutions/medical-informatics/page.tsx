@@ -73,9 +73,9 @@ export default function MedicalInformaticsPage() {
               </div>
             </div>
             <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-8 pt-8 mt-14 border-t border-slate-800/80">
-              <div><p className="heading-card text-white">98.2% Concept Extraction</p></div>
+              <div><p className="heading-card text-white">Standards-based mapping</p></div>
               <div><p className="heading-card text-white">HL7 FHIR R4 Native</p></div>
-              <div><p className="heading-card text-white">HIPAA-Ready &amp; BAA</p></div>
+              <div><p className="heading-card text-white">Deployment review</p></div>
             </div>
           </div>
         </section>
@@ -99,7 +99,7 @@ export default function MedicalInformaticsPage() {
               <h2 className="heading-section mt-3">Grounded in the realities of care delivery</h2>
               <div className="mt-8 grid grid-cols-2 gap-3">
                 {[
-                  ["98.2%", "Concept extraction"],
+                  ["Standards", "Concept mapping"],
                   ["FHIR R4", "Standards output"],
                   ["99.1%", "Source provenance"],
                   ["Human", "Review boundary"],
@@ -168,9 +168,8 @@ export default function MedicalInformaticsPage() {
                 <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#4F46E5]">Clinical accuracy benchmarks</p>
                 <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200 sm:grid-cols-4">
                   {[
-                    ["98.2%", "Concept extraction"],
-                    ["96.7%", "Terminology normalization"],
-                    ["99.1%", "Source provenance"],
+                    ["Standards", "Terminology mapping"],
+                    ["Evidence", "Source provenance"],
                     ["<1 sec", "FHIR resource generation"],
                   ].map(([value, label]) => (
                     <div key={label} className="bg-white px-3 py-6 text-center">
@@ -188,7 +187,7 @@ export default function MedicalInformaticsPage() {
                   <p className="font-mono text-xs uppercase tracking-[0.16em] text-slate-400">Readiness highlights</p>
                 </div>
                 <div className="mt-7 space-y-4">
-                  {["HIPAA-aligned deployment controls", "Business Associate Agreement process", "Encrypted data and private networking", "Role-based clinical access"].map((item) => (
+                  {["Deployment control considerations", "Contract and responsibility review", "Encryption and private networking options", "Role-based clinical access"].map((item) => (
                     <div key={item} className="flex items-center gap-3 border-b border-white/[0.07] pb-4 text-sm text-slate-300 last:border-b-0">
                       <CheckCircle2 size={16} className="shrink-0 text-emerald-400" /> {item}
                     </div>

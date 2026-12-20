@@ -77,6 +77,16 @@ export type Membership = Prisma.MembershipModel
  */
 export type OrganizationInvitation = Prisma.OrganizationInvitationModel
 /**
+ * Model Document
+ *
+ */
+export type Document = Prisma.DocumentModel
+/**
+ * Model DocumentUploadIntent
+ *
+ */
+export type DocumentUploadIntent = Prisma.DocumentUploadIntentModel
+/**
  * Model AuditEvent
  *
  */

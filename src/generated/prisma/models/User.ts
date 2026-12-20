@@ -202,6 +202,9 @@ export type UserWhereInput = {
   sessions?: Prisma.SessionListRelationFilter
   memberships?: Prisma.MembershipListRelationFilter
   auditEvents?: Prisma.AuditEventListRelationFilter
+  uploadedDocuments?: Prisma.DocumentListRelationFilter
+  deletedDocuments?: Prisma.DocumentListRelationFilter
+  documentUploadIntents?: Prisma.DocumentUploadIntentListRelationFilter
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationListRelationFilter
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationListRelationFilter
 }
@@ -218,6 +221,9 @@ export type UserOrderByWithRelationInput = {
   sessions?: Prisma.SessionOrderByRelationAggregateInput
   memberships?: Prisma.MembershipOrderByRelationAggregateInput
   auditEvents?: Prisma.AuditEventOrderByRelationAggregateInput
+  uploadedDocuments?: Prisma.DocumentOrderByRelationAggregateInput
+  deletedDocuments?: Prisma.DocumentOrderByRelationAggregateInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentOrderByRelationAggregateInput
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationOrderByRelationAggregateInput
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationOrderByRelationAggregateInput
 }
@@ -237,6 +243,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   sessions?: Prisma.SessionListRelationFilter
   memberships?: Prisma.MembershipListRelationFilter
   auditEvents?: Prisma.AuditEventListRelationFilter
+  uploadedDocuments?: Prisma.DocumentListRelationFilter
+  deletedDocuments?: Prisma.DocumentListRelationFilter
+  documentUploadIntents?: Prisma.DocumentUploadIntentListRelationFilter
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationListRelationFilter
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationListRelationFilter
 }, "id" | "email">
@@ -279,6 +288,9 @@ export type UserCreateInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  uploadedDocuments?: Prisma.DocumentCreateNestedManyWithoutUploadedByInput
+  deletedDocuments?: Prisma.DocumentCreateNestedManyWithoutDeletedByInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentCreateNestedManyWithoutInitiatedByInput
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutInvitedByInput
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutAcceptedByInput
 }
@@ -295,6 +307,9 @@ export type UserUncheckedCreateInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  uploadedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  deletedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutDeletedByInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUncheckedCreateNestedManyWithoutInitiatedByInput
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutInvitedByInput
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
 }
@@ -311,6 +326,9 @@ export type UserUpdateInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  uploadedDocuments?: Prisma.DocumentUpdateManyWithoutUploadedByNestedInput
+  deletedDocuments?: Prisma.DocumentUpdateManyWithoutDeletedByNestedInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUpdateManyWithoutInitiatedByNestedInput
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutInvitedByNestedInput
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutAcceptedByNestedInput
 }
@@ -327,6 +345,9 @@ export type UserUncheckedUpdateInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  uploadedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  deletedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutDeletedByNestedInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUncheckedUpdateManyWithoutInitiatedByNestedInput
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
 }
@@ -491,6 +512,50 @@ export type UserUpdateOneWithoutAcceptedOrganizationInvitationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAcceptedOrganizationInvitationsInput, Prisma.UserUpdateWithoutAcceptedOrganizationInvitationsInput>, Prisma.UserUncheckedUpdateWithoutAcceptedOrganizationInvitationsInput>
 }
 
+export type UserCreateNestedOneWithoutUploadedDocumentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUploadedDocumentsInput, Prisma.UserUncheckedCreateWithoutUploadedDocumentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUploadedDocumentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutDeletedDocumentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDeletedDocumentsInput, Prisma.UserUncheckedCreateWithoutDeletedDocumentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDeletedDocumentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutUploadedDocumentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUploadedDocumentsInput, Prisma.UserUncheckedCreateWithoutUploadedDocumentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUploadedDocumentsInput
+  upsert?: Prisma.UserUpsertWithoutUploadedDocumentsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUploadedDocumentsInput, Prisma.UserUpdateWithoutUploadedDocumentsInput>, Prisma.UserUncheckedUpdateWithoutUploadedDocumentsInput>
+}
+
+export type UserUpdateOneWithoutDeletedDocumentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDeletedDocumentsInput, Prisma.UserUncheckedCreateWithoutDeletedDocumentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDeletedDocumentsInput
+  upsert?: Prisma.UserUpsertWithoutDeletedDocumentsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDeletedDocumentsInput, Prisma.UserUpdateWithoutDeletedDocumentsInput>, Prisma.UserUncheckedUpdateWithoutDeletedDocumentsInput>
+}
+
+export type UserCreateNestedOneWithoutDocumentUploadIntentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDocumentUploadIntentsInput, Prisma.UserUncheckedCreateWithoutDocumentUploadIntentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDocumentUploadIntentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutDocumentUploadIntentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDocumentUploadIntentsInput, Prisma.UserUncheckedCreateWithoutDocumentUploadIntentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDocumentUploadIntentsInput
+  upsert?: Prisma.UserUpsertWithoutDocumentUploadIntentsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDocumentUploadIntentsInput, Prisma.UserUpdateWithoutDocumentUploadIntentsInput>, Prisma.UserUncheckedUpdateWithoutDocumentUploadIntentsInput>
+}
+
 export type UserCreateNestedOneWithoutAuditEventsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutAuditEventsInput, Prisma.UserUncheckedCreateWithoutAuditEventsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuditEventsInput
@@ -518,6 +583,9 @@ export type UserCreateWithoutAccountsInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  uploadedDocuments?: Prisma.DocumentCreateNestedManyWithoutUploadedByInput
+  deletedDocuments?: Prisma.DocumentCreateNestedManyWithoutDeletedByInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentCreateNestedManyWithoutInitiatedByInput
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutInvitedByInput
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutAcceptedByInput
 }
@@ -533,6 +601,9 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  uploadedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  deletedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutDeletedByInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUncheckedCreateNestedManyWithoutInitiatedByInput
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutInvitedByInput
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
 }
@@ -564,6 +635,9 @@ export type UserUpdateWithoutAccountsInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  uploadedDocuments?: Prisma.DocumentUpdateManyWithoutUploadedByNestedInput
+  deletedDocuments?: Prisma.DocumentUpdateManyWithoutDeletedByNestedInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUpdateManyWithoutInitiatedByNestedInput
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutInvitedByNestedInput
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutAcceptedByNestedInput
 }
@@ -579,6 +653,9 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  uploadedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  deletedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutDeletedByNestedInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUncheckedUpdateManyWithoutInitiatedByNestedInput
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
 }
@@ -594,6 +671,9 @@ export type UserCreateWithoutSessionsInput = {
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  uploadedDocuments?: Prisma.DocumentCreateNestedManyWithoutUploadedByInput
+  deletedDocuments?: Prisma.DocumentCreateNestedManyWithoutDeletedByInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentCreateNestedManyWithoutInitiatedByInput
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutInvitedByInput
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutAcceptedByInput
 }
@@ -609,6 +689,9 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  uploadedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  deletedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutDeletedByInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUncheckedCreateNestedManyWithoutInitiatedByInput
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutInvitedByInput
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
 }
@@ -640,6 +723,9 @@ export type UserUpdateWithoutSessionsInput = {
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  uploadedDocuments?: Prisma.DocumentUpdateManyWithoutUploadedByNestedInput
+  deletedDocuments?: Prisma.DocumentUpdateManyWithoutDeletedByNestedInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUpdateManyWithoutInitiatedByNestedInput
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutInvitedByNestedInput
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutAcceptedByNestedInput
 }
@@ -655,6 +741,9 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  uploadedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  deletedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutDeletedByNestedInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUncheckedUpdateManyWithoutInitiatedByNestedInput
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
 }
@@ -670,6 +759,9 @@ export type UserCreateWithoutMembershipsInput = {
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  uploadedDocuments?: Prisma.DocumentCreateNestedManyWithoutUploadedByInput
+  deletedDocuments?: Prisma.DocumentCreateNestedManyWithoutDeletedByInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentCreateNestedManyWithoutInitiatedByInput
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutInvitedByInput
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutAcceptedByInput
 }
@@ -685,6 +777,9 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  uploadedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  deletedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutDeletedByInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUncheckedCreateNestedManyWithoutInitiatedByInput
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutInvitedByInput
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
 }
@@ -716,6 +811,9 @@ export type UserUpdateWithoutMembershipsInput = {
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  uploadedDocuments?: Prisma.DocumentUpdateManyWithoutUploadedByNestedInput
+  deletedDocuments?: Prisma.DocumentUpdateManyWithoutDeletedByNestedInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUpdateManyWithoutInitiatedByNestedInput
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutInvitedByNestedInput
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutAcceptedByNestedInput
 }
@@ -731,6 +829,9 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  uploadedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  deletedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutDeletedByNestedInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUncheckedUpdateManyWithoutInitiatedByNestedInput
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
 }
@@ -747,6 +848,9 @@ export type UserCreateWithoutInvitedOrganizationInvitationsInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  uploadedDocuments?: Prisma.DocumentCreateNestedManyWithoutUploadedByInput
+  deletedDocuments?: Prisma.DocumentCreateNestedManyWithoutDeletedByInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentCreateNestedManyWithoutInitiatedByInput
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutAcceptedByInput
 }
 
@@ -762,6 +866,9 @@ export type UserUncheckedCreateWithoutInvitedOrganizationInvitationsInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  uploadedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  deletedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutDeletedByInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUncheckedCreateNestedManyWithoutInitiatedByInput
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
 }
 
@@ -782,6 +889,9 @@ export type UserCreateWithoutAcceptedOrganizationInvitationsInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  uploadedDocuments?: Prisma.DocumentCreateNestedManyWithoutUploadedByInput
+  deletedDocuments?: Prisma.DocumentCreateNestedManyWithoutDeletedByInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentCreateNestedManyWithoutInitiatedByInput
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutInvitedByInput
 }
 
@@ -797,6 +907,9 @@ export type UserUncheckedCreateWithoutAcceptedOrganizationInvitationsInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  uploadedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  deletedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutDeletedByInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUncheckedCreateNestedManyWithoutInitiatedByInput
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
@@ -828,6 +941,9 @@ export type UserUpdateWithoutInvitedOrganizationInvitationsInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  uploadedDocuments?: Prisma.DocumentUpdateManyWithoutUploadedByNestedInput
+  deletedDocuments?: Prisma.DocumentUpdateManyWithoutDeletedByNestedInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUpdateManyWithoutInitiatedByNestedInput
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutAcceptedByNestedInput
 }
 
@@ -843,6 +959,9 @@ export type UserUncheckedUpdateWithoutInvitedOrganizationInvitationsInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  uploadedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  deletedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutDeletedByNestedInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUncheckedUpdateManyWithoutInitiatedByNestedInput
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
 }
 
@@ -869,6 +988,9 @@ export type UserUpdateWithoutAcceptedOrganizationInvitationsInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  uploadedDocuments?: Prisma.DocumentUpdateManyWithoutUploadedByNestedInput
+  deletedDocuments?: Prisma.DocumentUpdateManyWithoutDeletedByNestedInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUpdateManyWithoutInitiatedByNestedInput
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutInvitedByNestedInput
 }
 
@@ -884,7 +1006,274 @@ export type UserUncheckedUpdateWithoutAcceptedOrganizationInvitationsInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  uploadedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  deletedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutDeletedByNestedInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUncheckedUpdateManyWithoutInitiatedByNestedInput
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+}
+
+export type UserCreateWithoutUploadedDocumentsInput = {
+  id?: string
+  name?: string | null
+  email?: string | null
+  emailVerified?: Date | string | null
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  deletedDocuments?: Prisma.DocumentCreateNestedManyWithoutDeletedByInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentCreateNestedManyWithoutInitiatedByInput
+  invitedOrganizationInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutInvitedByInput
+  acceptedOrganizationInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserUncheckedCreateWithoutUploadedDocumentsInput = {
+  id?: string
+  name?: string | null
+  email?: string | null
+  emailVerified?: Date | string | null
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  deletedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutDeletedByInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUncheckedCreateNestedManyWithoutInitiatedByInput
+  invitedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserCreateOrConnectWithoutUploadedDocumentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutUploadedDocumentsInput, Prisma.UserUncheckedCreateWithoutUploadedDocumentsInput>
+}
+
+export type UserCreateWithoutDeletedDocumentsInput = {
+  id?: string
+  name?: string | null
+  email?: string | null
+  emailVerified?: Date | string | null
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  uploadedDocuments?: Prisma.DocumentCreateNestedManyWithoutUploadedByInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentCreateNestedManyWithoutInitiatedByInput
+  invitedOrganizationInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutInvitedByInput
+  acceptedOrganizationInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserUncheckedCreateWithoutDeletedDocumentsInput = {
+  id?: string
+  name?: string | null
+  email?: string | null
+  emailVerified?: Date | string | null
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  uploadedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUncheckedCreateNestedManyWithoutInitiatedByInput
+  invitedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserCreateOrConnectWithoutDeletedDocumentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDeletedDocumentsInput, Prisma.UserUncheckedCreateWithoutDeletedDocumentsInput>
+}
+
+export type UserUpsertWithoutUploadedDocumentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutUploadedDocumentsInput, Prisma.UserUncheckedUpdateWithoutUploadedDocumentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutUploadedDocumentsInput, Prisma.UserUncheckedCreateWithoutUploadedDocumentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutUploadedDocumentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutUploadedDocumentsInput, Prisma.UserUncheckedUpdateWithoutUploadedDocumentsInput>
+}
+
+export type UserUpdateWithoutUploadedDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  deletedDocuments?: Prisma.DocumentUpdateManyWithoutDeletedByNestedInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUpdateManyWithoutInitiatedByNestedInput
+  invitedOrganizationInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutInvitedByNestedInput
+  acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutUploadedDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  deletedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutDeletedByNestedInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUncheckedUpdateManyWithoutInitiatedByNestedInput
+  invitedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserUpsertWithoutDeletedDocumentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDeletedDocumentsInput, Prisma.UserUncheckedUpdateWithoutDeletedDocumentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDeletedDocumentsInput, Prisma.UserUncheckedCreateWithoutDeletedDocumentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDeletedDocumentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDeletedDocumentsInput, Prisma.UserUncheckedUpdateWithoutDeletedDocumentsInput>
+}
+
+export type UserUpdateWithoutDeletedDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  uploadedDocuments?: Prisma.DocumentUpdateManyWithoutUploadedByNestedInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUpdateManyWithoutInitiatedByNestedInput
+  invitedOrganizationInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutInvitedByNestedInput
+  acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDeletedDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  uploadedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUncheckedUpdateManyWithoutInitiatedByNestedInput
+  invitedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserCreateWithoutDocumentUploadIntentsInput = {
+  id?: string
+  name?: string | null
+  email?: string | null
+  emailVerified?: Date | string | null
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  uploadedDocuments?: Prisma.DocumentCreateNestedManyWithoutUploadedByInput
+  deletedDocuments?: Prisma.DocumentCreateNestedManyWithoutDeletedByInput
+  invitedOrganizationInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutInvitedByInput
+  acceptedOrganizationInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserUncheckedCreateWithoutDocumentUploadIntentsInput = {
+  id?: string
+  name?: string | null
+  email?: string | null
+  emailVerified?: Date | string | null
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  uploadedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  deletedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutDeletedByInput
+  invitedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserCreateOrConnectWithoutDocumentUploadIntentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDocumentUploadIntentsInput, Prisma.UserUncheckedCreateWithoutDocumentUploadIntentsInput>
+}
+
+export type UserUpsertWithoutDocumentUploadIntentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDocumentUploadIntentsInput, Prisma.UserUncheckedUpdateWithoutDocumentUploadIntentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDocumentUploadIntentsInput, Prisma.UserUncheckedCreateWithoutDocumentUploadIntentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDocumentUploadIntentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDocumentUploadIntentsInput, Prisma.UserUncheckedUpdateWithoutDocumentUploadIntentsInput>
+}
+
+export type UserUpdateWithoutDocumentUploadIntentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  uploadedDocuments?: Prisma.DocumentUpdateManyWithoutUploadedByNestedInput
+  deletedDocuments?: Prisma.DocumentUpdateManyWithoutDeletedByNestedInput
+  invitedOrganizationInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutInvitedByNestedInput
+  acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDocumentUploadIntentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  uploadedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  deletedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutDeletedByNestedInput
+  invitedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserCreateWithoutAuditEventsInput = {
@@ -898,6 +1287,9 @@ export type UserCreateWithoutAuditEventsInput = {
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  uploadedDocuments?: Prisma.DocumentCreateNestedManyWithoutUploadedByInput
+  deletedDocuments?: Prisma.DocumentCreateNestedManyWithoutDeletedByInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentCreateNestedManyWithoutInitiatedByInput
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutInvitedByInput
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutAcceptedByInput
 }
@@ -913,6 +1305,9 @@ export type UserUncheckedCreateWithoutAuditEventsInput = {
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  uploadedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  deletedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutDeletedByInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUncheckedCreateNestedManyWithoutInitiatedByInput
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutInvitedByInput
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
 }
@@ -944,6 +1339,9 @@ export type UserUpdateWithoutAuditEventsInput = {
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  uploadedDocuments?: Prisma.DocumentUpdateManyWithoutUploadedByNestedInput
+  deletedDocuments?: Prisma.DocumentUpdateManyWithoutDeletedByNestedInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUpdateManyWithoutInitiatedByNestedInput
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutInvitedByNestedInput
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutAcceptedByNestedInput
 }
@@ -959,6 +1357,9 @@ export type UserUncheckedUpdateWithoutAuditEventsInput = {
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  uploadedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  deletedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutDeletedByNestedInput
+  documentUploadIntents?: Prisma.DocumentUploadIntentUncheckedUpdateManyWithoutInitiatedByNestedInput
   invitedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
   acceptedOrganizationInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
 }
@@ -973,6 +1374,9 @@ export type UserCountOutputType = {
   sessions: number
   memberships: number
   auditEvents: number
+  uploadedDocuments: number
+  deletedDocuments: number
+  documentUploadIntents: number
   invitedOrganizationInvitations: number
   acceptedOrganizationInvitations: number
 }
@@ -982,6 +1386,9 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   sessions?: boolean | UserCountOutputTypeCountSessionsArgs
   memberships?: boolean | UserCountOutputTypeCountMembershipsArgs
   auditEvents?: boolean | UserCountOutputTypeCountAuditEventsArgs
+  uploadedDocuments?: boolean | UserCountOutputTypeCountUploadedDocumentsArgs
+  deletedDocuments?: boolean | UserCountOutputTypeCountDeletedDocumentsArgs
+  documentUploadIntents?: boolean | UserCountOutputTypeCountDocumentUploadIntentsArgs
   invitedOrganizationInvitations?: boolean | UserCountOutputTypeCountInvitedOrganizationInvitationsArgs
   acceptedOrganizationInvitations?: boolean | UserCountOutputTypeCountAcceptedOrganizationInvitationsArgs
 }
@@ -1027,6 +1434,27 @@ export type UserCountOutputTypeCountAuditEventsArgs<ExtArgs extends runtime.Type
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountUploadedDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DocumentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountDeletedDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DocumentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountDocumentUploadIntentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DocumentUploadIntentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountInvitedOrganizationInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.OrganizationInvitationWhereInput
 }
@@ -1051,6 +1479,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
   auditEvents?: boolean | Prisma.User$auditEventsArgs<ExtArgs>
+  uploadedDocuments?: boolean | Prisma.User$uploadedDocumentsArgs<ExtArgs>
+  deletedDocuments?: boolean | Prisma.User$deletedDocumentsArgs<ExtArgs>
+  documentUploadIntents?: boolean | Prisma.User$documentUploadIntentsArgs<ExtArgs>
   invitedOrganizationInvitations?: boolean | Prisma.User$invitedOrganizationInvitationsArgs<ExtArgs>
   acceptedOrganizationInvitations?: boolean | Prisma.User$acceptedOrganizationInvitationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -1092,6 +1523,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
   auditEvents?: boolean | Prisma.User$auditEventsArgs<ExtArgs>
+  uploadedDocuments?: boolean | Prisma.User$uploadedDocumentsArgs<ExtArgs>
+  deletedDocuments?: boolean | Prisma.User$deletedDocumentsArgs<ExtArgs>
+  documentUploadIntents?: boolean | Prisma.User$documentUploadIntentsArgs<ExtArgs>
   invitedOrganizationInvitations?: boolean | Prisma.User$invitedOrganizationInvitationsArgs<ExtArgs>
   acceptedOrganizationInvitations?: boolean | Prisma.User$acceptedOrganizationInvitationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -1106,6 +1540,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     sessions: Prisma.$SessionPayload<ExtArgs>[]
     memberships: Prisma.$MembershipPayload<ExtArgs>[]
     auditEvents: Prisma.$AuditEventPayload<ExtArgs>[]
+    uploadedDocuments: Prisma.$DocumentPayload<ExtArgs>[]
+    deletedDocuments: Prisma.$DocumentPayload<ExtArgs>[]
+    documentUploadIntents: Prisma.$DocumentUploadIntentPayload<ExtArgs>[]
     invitedOrganizationInvitations: Prisma.$OrganizationInvitationPayload<ExtArgs>[]
     acceptedOrganizationInvitations: Prisma.$OrganizationInvitationPayload<ExtArgs>[]
   }
@@ -1515,6 +1952,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   sessions<T extends Prisma.User$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   memberships<T extends Prisma.User$membershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditEvents<T extends Prisma.User$auditEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  uploadedDocuments<T extends Prisma.User$uploadedDocumentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$uploadedDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  deletedDocuments<T extends Prisma.User$deletedDocumentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$deletedDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  documentUploadIntents<T extends Prisma.User$documentUploadIntentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$documentUploadIntentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentUploadIntentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invitedOrganizationInvitations<T extends Prisma.User$invitedOrganizationInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$invitedOrganizationInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrganizationInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   acceptedOrganizationInvitations<T extends Prisma.User$acceptedOrganizationInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$acceptedOrganizationInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrganizationInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -2039,6 +2479,78 @@ export type User$auditEventsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.AuditEventScalarFieldEnum | Prisma.AuditEventScalarFieldEnum[]
+}
+
+/**
+ * User.uploadedDocuments
+ */
+export type User$uploadedDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Document
+   */
+  select?: Prisma.DocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Document
+   */
+  omit?: Prisma.DocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DocumentInclude<ExtArgs> | null
+  where?: Prisma.DocumentWhereInput
+  orderBy?: Prisma.DocumentOrderByWithRelationInput | Prisma.DocumentOrderByWithRelationInput[]
+  cursor?: Prisma.DocumentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DocumentScalarFieldEnum | Prisma.DocumentScalarFieldEnum[]
+}
+
+/**
+ * User.deletedDocuments
+ */
+export type User$deletedDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Document
+   */
+  select?: Prisma.DocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Document
+   */
+  omit?: Prisma.DocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DocumentInclude<ExtArgs> | null
+  where?: Prisma.DocumentWhereInput
+  orderBy?: Prisma.DocumentOrderByWithRelationInput | Prisma.DocumentOrderByWithRelationInput[]
+  cursor?: Prisma.DocumentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DocumentScalarFieldEnum | Prisma.DocumentScalarFieldEnum[]
+}
+
+/**
+ * User.documentUploadIntents
+ */
+export type User$documentUploadIntentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DocumentUploadIntent
+   */
+  select?: Prisma.DocumentUploadIntentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DocumentUploadIntent
+   */
+  omit?: Prisma.DocumentUploadIntentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DocumentUploadIntentInclude<ExtArgs> | null
+  where?: Prisma.DocumentUploadIntentWhereInput
+  orderBy?: Prisma.DocumentUploadIntentOrderByWithRelationInput | Prisma.DocumentUploadIntentOrderByWithRelationInput[]
+  cursor?: Prisma.DocumentUploadIntentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DocumentUploadIntentScalarFieldEnum | Prisma.DocumentUploadIntentScalarFieldEnum[]
 }
 
 /**

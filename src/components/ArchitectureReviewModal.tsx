@@ -208,7 +208,7 @@ export default function ArchitectureReviewModal() {
                     No slideware—direct session with our ML &amp; Informatics leads.
                   </p>
                   <div className="mt-8 rounded-xl border border-emerald-400/15 bg-emerald-400/[0.04] p-4">
-                    <p className="text-xs font-medium text-emerald-300">NDA &amp; BAA available prior to sharing sample schemas.</p>
+                    <p className="text-xs font-medium text-emerald-300">Confidentiality and contractual terms, including any BAA, require review and agreement for the applicable scope.</p>
                   </div>
                 </div>
 

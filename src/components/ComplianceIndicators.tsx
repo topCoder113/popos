@@ -1,4 +1,9 @@
-const indicators = ["HIPAA-Ready & BAA", "SOC 2 Aligned", "GDPR", "HL7 FHIR R4"];
+const indicators = [
+  "Security architecture review",
+  "Deployment-dependent controls",
+  "HL7 FHIR R4",
+  "Standards-based workflows",
+];
 
 export default function ComplianceIndicators() {
   return (

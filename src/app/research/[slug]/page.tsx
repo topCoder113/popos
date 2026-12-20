@@ -69,7 +69,7 @@ export default async function ResearchArticlePage({
             </Link>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <span className="rounded-full border border-[#4F46E5]/20 bg-[#4F46E5]/[0.05] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#4F46E5]">
-                {article.category}
+                Illustrative technical note
               </span>
               <span className="flex items-center gap-1.5 text-xs text-slate-500"><CalendarDays size={13} /> {date}</span>
               <span className="flex items-center gap-1.5 text-xs text-slate-500"><Clock3 size={13} /> {article.readTime}</span>
@@ -84,18 +84,20 @@ export default async function ResearchArticlePage({
           </div>
         </header>
 
-        <section className="border-b border-slate-200 bg-white">
-          <div className="mx-auto max-w-[1240px] px-5 lg:px-8">
-            <div className="grid border-x border-slate-200 sm:grid-cols-3">
-              {article.keyMetrics.map((metric) => (
-                <div key={metric.label} className="border-b border-slate-200 px-5 py-7 text-center last:border-b-0 sm:border-b-0 sm:border-r sm:px-6 sm:last:border-r-0">
-                  <p className="heading-section text-[#4F46E5]">{metric.value}</p>
-                  <p className="mt-2 text-[10px] uppercase tracking-[0.14em] text-slate-400">{metric.label}</p>
-                </div>
-              ))}
+        {article.keyMetrics.length > 0 && (
+          <section className="border-b border-slate-200 bg-white">
+            <div className="mx-auto max-w-[1240px] px-5 lg:px-8">
+              <div className="grid border-x border-slate-200 sm:grid-cols-3">
+                {article.keyMetrics.map((metric) => (
+                  <div key={metric.label} className="border-b border-slate-200 px-5 py-7 text-center last:border-b-0 sm:border-b-0 sm:border-r sm:px-6 sm:last:border-r-0">
+                    <p className="heading-section text-[#4F46E5]">{metric.value}</p>
+                    <p className="mt-2 text-[10px] uppercase tracking-[0.14em] text-slate-400">{metric.label}</p>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         <article className="mx-auto max-w-3xl px-5 py-16 lg:px-0 lg:py-20">
           {article.sections.map((section) => (

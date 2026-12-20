@@ -65,7 +65,7 @@ export default function ResearchLibrary({ publications }: { publications: Resear
               </div>
               <p className="mt-5 text-sm leading-7 text-slate-600">{publication.abstract}</p>
               <div className="mt-6 flex items-center gap-2 text-xs font-semibold text-[#4F46E5]">
-                Read Technical Paper <ArrowUpRight size={14} />
+                Read Illustrative Technical Note <ArrowUpRight size={14} />
               </div>
               </Link>
             </motion.article>

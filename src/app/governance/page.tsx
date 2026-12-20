@@ -45,7 +45,7 @@ export default function GovernancePage() {
                 Zero-Trust AI Architecture <span className="text-slate-400">for Regulated Data</span>
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                Engineered from day one for HIPAA-ready architecture, SOC 2 Type II aligned controls, and GDPR privacy workflows—with a Zero-Data-Retention Pipeline and deterministic audit trails.
+                Architecture patterns for regulated data workflows, deployment-specific retention, access controls, and auditable AI operations. Certification and contractual status must be assessed for the selected deployment.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <ArchitectureReviewButton track="Security & Governance Review" className="flex h-12 items-center gap-2 rounded-md bg-[#4F46E5] px-5 text-sm font-semibold">Schedule Architecture Review</ArchitectureReviewButton>
@@ -55,8 +55,8 @@ export default function GovernancePage() {
               <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-6 font-mono text-xs lg:col-span-6">
                 <div className="flex items-center justify-between border-b border-slate-800 pb-4"><span className="text-slate-400">DATA &amp; MODEL CONTROLS</span><span className="text-slate-300">ALIGNED</span></div>
                 <div className="mt-5 space-y-3">
-                  <div className="flex justify-between"><span className="text-slate-400">Encryption</span><span>AES-256 / TLS 1.3</span></div>
-                  <div className="flex justify-between"><span className="text-slate-400">Retention</span><span className="text-slate-300">Zero-Data-Retention</span></div>
+                  <div className="flex justify-between"><span className="text-slate-400">Encryption</span><span>Deployment-specific</span></div>
+                  <div className="flex justify-between"><span className="text-slate-400">Retention</span><span className="text-slate-300">Deployment-defined</span></div>
                   <div className="flex justify-between"><span className="text-slate-400">Identity</span><span>SSO / SAML 2.0 / RBAC</span></div>
                 </div>
                 <div className="mt-5 rounded-lg border border-slate-800 bg-[#0B0F19] p-4 text-slate-300">Audit lineage: input → chunk → model → output</div>
@@ -78,8 +78,8 @@ export default function GovernancePage() {
               {[
                 {
                   icon: Trash2,
-                  title: "Zero-Data-Retention (ZDR)",
-                  text: "Technical and contractual commitments designed to keep customer prompts, PHI, and proprietary documents out of logs and foundation-model training.",
+                  title: "Retention and data-handling controls",
+                  text: "Retention, deletion, logging, provider, and training settings should be defined for each contracted deployment and workflow.",
                   tags: "EPHEMERAL PROCESSING · NO TRAINING",
                 },
                 {

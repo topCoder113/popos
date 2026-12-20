@@ -5,10 +5,10 @@ import { useState } from "react";
 
 const nodes = [
   { id: "hl7", x: 55, y: 72, w: 150, h: 58, title: "HL7 / FHIR", detail: "Streaming feeds", spec: "FHIR R4 · AES-256" },
-  { id: "pdf", x: 55, y: 166, w: 150, h: 58, title: "Unstructured PDFs", detail: "Layout + OCR", spec: "<380ms p95" },
+  { id: "pdf", x: 55, y: 166, w: 150, h: 58, title: "Unstructured PDFs", detail: "Layout + OCR", spec: "Workload-dependent" },
   { id: "db", x: 55, y: 260, w: 150, h: 58, title: "Enterprise DBs", detail: "Snowflake · APIs", spec: "Private networking" },
   { id: "guard", x: 285, y: 166, w: 190, h: 78, title: "De-ID & Guardrails", detail: "Policy Engine", spec: "Zero-Retention" },
-  { id: "json", x: 555, y: 72, w: 160, h: 58, title: "Validated JSON", detail: "Typed schemas", spec: "99.94% validity" },
+  { id: "json", x: 555, y: 72, w: 160, h: 58, title: "Validated JSON", detail: "Typed schemas", spec: "Schema validation" },
   { id: "rag", x: 555, y: 166, w: 160, h: 58, title: "Citation-Backed RAG", detail: "Hybrid retrieval", spec: "Chunk provenance" },
   { id: "audit", x: 555, y: 260, w: 160, h: 58, title: "Immutable Audit", detail: "Model + source lineage", spec: "Append-only logs" },
 ];

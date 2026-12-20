@@ -56,9 +56,9 @@ export default function PlatformPage() {
               <div className="lg:col-span-6"><ArchitectureFlowVisual /></div>
             </div>
             <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-8 pt-8 mt-14 border-t border-slate-800/80">
-              <div><p className="heading-card text-white">99.94% Schema Validity</p></div>
-              <div><p className="heading-card text-white">&lt;380ms p95 Inference</p></div>
-              <div><p className="heading-card text-white">Zero-Data-Retention</p></div>
+              <div><p className="heading-card text-white">Schema validation</p></div>
+              <div><p className="heading-card text-white">Workload-dependent latency</p></div>
+              <div><p className="heading-card text-white">Deployment-defined retention</p></div>
             </div>
           </div>
         </section>
@@ -204,9 +204,9 @@ pipeline:
                 <span>Metric</span><span>Baseline wrapper</span><span className="text-[#4F46E5]">Optimized pipeline</span>
               </div>
               {[
-                ["p95 Latency", "1,240ms", "<380ms"],
-                ["Schema Validity", "91.6%", "99.94%"],
-                ["Citation Precision", "82.3%", "98.7%"],
+                ["Latency", "Requires baseline", "Workload-specific"],
+                ["Schema validity", "Deployment-specific", "Measurement needed"],
+                ["Citation precision", "Deployment-specific", "Measurement needed"],
               ].map(([metric, baseline, optimized]) => (
                 <div key={metric} className="grid grid-cols-[1fr_1fr_1fr] items-center border-b border-slate-200 px-4 py-5 last:border-b-0 sm:px-6">
                   <p className="text-sm font-semibold">{metric}</p>

@@ -34,15 +34,15 @@ export default function NlpExtractionPage() {
                 <div className="mt-5 space-y-3">
                   <div><span className="text-slate-400">Input:</span> Unstructured Clinical Note</div>
                   <div><span className="text-slate-400">Output:</span> <span className="text-[#67d8f0]">HL7 FHIR R4</span></div>
-                  <div className="flex justify-between"><span className="text-slate-400">Schema Validity</span><span className="text-emerald-400">100%</span></div>
-                  <div className="flex justify-between"><span className="text-slate-400">p95 Latency</span><span>295ms</span></div>
+                  <div className="flex justify-between"><span className="text-slate-400">Schema handling</span><span className="text-emerald-400">Validated where configured</span></div>
+                  <div className="flex justify-between"><span className="text-slate-400">Latency</span><span>Workload-dependent</span></div>
                 </div>
               </div>
             </div>
             <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-8 pt-8 mt-14 border-t border-slate-800/80">
-              <div><p className="heading-card text-white">99.94% Schema Validity</p></div>
-              <div><p className="heading-card text-white">&lt;295ms p95 Extraction</p></div>
-              <div><p className="heading-card text-white">100% Provenance Traced</p></div>
+              <div><p className="heading-card text-white">Schema-aware outputs</p></div>
+              <div><p className="heading-card text-white">Workload-specific latency</p></div>
+              <div><p className="heading-card text-white">Configurable source provenance</p></div>
             </div>
           </div>
         </section>

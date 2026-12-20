@@ -52,7 +52,7 @@ export default function AboutPage() {
                   Bridging clinical informatics rigor with production AI systems
                 </h1>
                 <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                  Founded to close the gap between experimental machine learning and deterministic, auditable deployment in regulated healthcare and enterprise environments.
+                  clinIQ focuses on the gap between experimental machine learning and governed deployment in healthcare and enterprise environments.
                 </p>
               </div>
 
@@ -96,8 +96,8 @@ export default function AboutPage() {
 
         <section className="border-t border-slate-200 bg-white py-20 text-[#0F172A] lg:py-24">
           <div className="mx-auto max-w-6xl px-5 lg:px-8">
-            <p className="eyebrow-label text-[#4F46E5]">LEADERSHIP &amp; TECHNICAL PEDIGREE</p>
-            <h2 className="heading-section mt-3 max-w-3xl">One team across infrastructure and informatics</h2>
+            <p className="eyebrow-label text-[#4F46E5]">Expertise</p>
+            <h2 className="heading-section mt-3 max-w-3xl">Infrastructure and informatics capabilities</h2>
             <p className="mt-4 max-w-3xl text-base leading-7 text-slate-600">
               clinIQ brings together dual specialization in AI/ML infrastructure engineering and medical informatics to move high-stakes systems from experimentation into governed production.
             </p>
@@ -120,9 +120,7 @@ export default function AboutPage() {
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium">
-              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" className="text-slate-600 underline decoration-slate-300 underline-offset-4 transition hover:text-[#4F46E5]">GitHub</a>
-              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" className="text-slate-600 underline decoration-slate-300 underline-offset-4 transition hover:text-[#4F46E5]">LinkedIn</a>
-              <Link href="/research" className="text-slate-600 underline decoration-slate-300 underline-offset-4 transition hover:text-[#4F46E5]">Research Publications</Link>
+              <Link href="/research" className="text-slate-600 underline decoration-slate-300 underline-offset-4 transition hover:text-[#4F46E5]">Technical research</Link>
               <ArchitectureReviewButton
                 track="Custom AI/ML Infrastructure"
                 className="flex h-11 items-center rounded-md bg-[#4F46E5] px-5 text-sm font-semibold text-white transition hover:bg-[#6359eb]"

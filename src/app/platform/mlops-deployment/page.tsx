@@ -34,7 +34,7 @@ export default function MLOpsDeploymentPage() {
                 <div className="flex items-center justify-between border-b border-slate-800 pb-4"><span className="text-slate-400">CLUSTER &amp; VPC TOPOLOGY</span><span className="text-emerald-400">NOMINAL</span></div>
                 <div className="mt-5 space-y-3">
                   <div className="flex justify-between"><span className="text-slate-400">Deployment</span><span>Single-Tenant Private VPC</span></div>
-                  <div className="flex justify-between"><span className="text-slate-400">Encryption</span><span>AES-256 / CMEK</span></div>
+                  <div className="flex justify-between"><span className="text-slate-400">Encryption</span><span>Deployment-specific</span></div>
                   <div className="flex justify-between"><span className="text-slate-400">Drift Baseline</span><span>Policy version 2026.12</span></div>
                 </div>
               </div>

@@ -59,9 +59,9 @@ export default function EnterpriseAutomationPage() {
                 </div>
                 <div className="mt-5 grid gap-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
                   {[
-                    ["99.9%", "Schema validity"],
-                    ["380ms", "p95 latency"],
-                    ["94.2%", "Auto-approval"],
+                    ["Schema", "Contract checks"],
+                    ["Latency", "Workload-dependent"],
+                    ["Routing", "Policy-defined"],
                   ].map(([value, label]) => (
                     <div key={label} className="rounded-xl border border-white/[0.08] bg-white/[0.025] p-4">
                       <p className="heading-card text-white">{value}</p>
@@ -78,7 +78,7 @@ export default function EnterpriseAutomationPage() {
             <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-8 pt-8 mt-14 border-t border-slate-800/80">
               <div><p className="heading-card text-white">85% Manual Review Reduction</p></div>
               <div><p className="heading-card text-white">10x Faster SLA Turnaround</p></div>
-              <div><p className="heading-card text-white">100% Private VPC Option</p></div>
+              <div><p className="heading-card text-white">Private deployment options</p></div>
             </div>
           </div>
         </section>
@@ -168,9 +168,9 @@ export default function EnterpriseAutomationPage() {
         <section className="border-y border-white/[0.07] bg-[#0B0F19] text-white">
           <div className="mx-auto grid max-w-[1240px] px-5 sm:grid-cols-3 lg:px-8">
             {[
-              ["85%", "Manual Review Reduction"],
-              ["10x", "Faster SLA Turnaround"],
-              ["100%", "Private VPC Option"],
+              ["Review", "Policy & exception based"],
+              ["SLA", "Workload dependent"],
+              ["Deployment", "Private options"],
             ].map(([value, label], index) => (
               <div key={label} className={`py-10 text-center sm:px-6 ${index < 2 ? "border-b border-white/[0.07] sm:border-b-0 sm:border-r" : ""}`}>
                 <p className="heading-hero text-[#FAFAFB]">{value}</p>

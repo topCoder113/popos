@@ -31,8 +31,6 @@ export const metadata: Metadata = {
     "RAG",
     "MLOps",
     "HL7 FHIR R4",
-    "HIPAA",
-    "SOC 2",
   ],
   alternates: {
     canonical: "/",

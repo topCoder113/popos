@@ -28,9 +28,9 @@ const deployments = [
     label: "Managed Dedicated Cloud",
     icon: Cloud,
     badge: "Fully managed",
-    title: "SOC 2 · HIPAA-Ready",
-    text: "Use dedicated hosted endpoints with aligned security controls, a HIPAA BAA where applicable, governed operations, and monitored infrastructure.",
-    specs: ["SOC 2 aligned", "HIPAA BAA available", "Managed patching", "Dedicated endpoints"],
+    title: "Deployment-specific managed tenant",
+    text: "Dedicated hosted endpoints may support governed operations and contracted controls. Certification status, BAA availability, hosting scope, and responsibility boundaries require deployment review.",
+    specs: ["Control mapping", "Contract review", "Managed patching", "Dedicated endpoints"],
   },
 ];
 

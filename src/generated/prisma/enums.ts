@@ -42,3 +42,13 @@ export const OrganizationInvitationStatus = {
 } as const
 
 export type OrganizationInvitationStatus = (typeof OrganizationInvitationStatus)[keyof typeof OrganizationInvitationStatus]
+
+
+export const DocumentUploadIntentStatus = {
+  PENDING: 'PENDING',
+  FINALIZED: 'FINALIZED',
+  FAILED: 'FAILED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type DocumentUploadIntentStatus = (typeof DocumentUploadIntentStatus)[keyof typeof DocumentUploadIntentStatus]

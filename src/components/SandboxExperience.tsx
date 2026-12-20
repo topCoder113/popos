@@ -49,7 +49,7 @@ export default function SandboxExperience() {
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
                 Edit sample documents, inspect schema-shaped output, and trace each extracted field to its source.
-                Processing stays in your browser.
+                This clinical workbench runs browser-side regex and shape checks on synthetic examples; it is not a production clinical AI service or complete FHIR validator.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <button
@@ -101,9 +101,9 @@ export default function SandboxExperience() {
         </div>
 
         <div className="relative mx-auto mt-12 grid w-full max-w-6xl grid-cols-1 gap-8 border-t border-slate-800/80 px-4 pt-8 sm:grid-cols-3 sm:px-6 lg:px-8">
-          <p className="text-sm font-medium text-slate-300">Client-Side Execution • Zero Data Stored</p>
-          <p className="text-sm font-medium text-slate-300">Deterministic JSON &amp; FHIR R4 Validation</p>
-          <p className="text-sm font-medium text-slate-300">Click-to-Source Provenance Tracing</p>
+          <p className="text-sm font-medium text-slate-300">Browser-side extraction demonstration</p>
+          <p className="text-sm font-medium text-slate-300">Structured output shape checks</p>
+          <p className="text-sm font-medium text-slate-300">Synthetic source tracing</p>
         </div>
       </section>
 

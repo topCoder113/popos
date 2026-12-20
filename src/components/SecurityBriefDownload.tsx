@@ -12,12 +12,12 @@ const brief = `# clinIQ Security & Governance Architecture Brief
 - Identity: SSO/SAML 2.0 and granular role-based access control
 - Private networking: Supported in VPC, on-premise, and dedicated cloud deployments
 
-## Zero-Data-Retention Policy
+## Deployment-specific retention policy
 
-- Customer prompts and PHI are not used to train foundation models.
-- Retention is configured according to the approved deployment and workflow policy.
-- The reference architecture uses ephemeral processing with policy metadata retained for audit.
-- Customer-specific retention, deletion, and logging terms must be documented in the agreement and deployment review.
+- Retention, deletion, logging, and provider settings are deployment-specific.
+- Customer commitments should be documented in the applicable agreement and deployment review.
+- The reference architecture can include ephemeral processing and policy metadata retained for audit.
+- No blanket retention or no-training statement should be relied on without a documented deployment scope.
 
 ## De-Identification
 
@@ -33,10 +33,10 @@ const brief = `# clinIQ Security & Governance Architecture Brief
 - Claim-to-source verification before delivery
 - Confidence-calibrated human-in-the-loop routing
 
-## HIPAA / BAA Readiness Checklist
+## Regulatory and contractual review checklist
 
-- [ ] Approved HIPAA-ready architecture
-- [ ] Mutual BAA executed before covered-data processing
+- [ ] Applicable HIPAA architecture and responsibilities reviewed
+- [ ] Mutual BAA executed when required and authorized before covered-data processing
 - [ ] Data flow and system inventory reviewed
 - [ ] Minimum necessary access controls configured
 - [ ] Encryption and key ownership approved
@@ -54,7 +54,7 @@ const brief = `# clinIQ Security & Governance Architecture Brief
 - Generated output lineage
 - Policy and retention class identification
 
-This document is an architecture summary for IT security review. Final compliance representations depend on the contracted deployment, controls, and independent assessments.
+This document is an architecture summary for IT security review, not a certification or compliance determination. Final representations depend on the contracted deployment, controls, and independent assessments.
 `;
 
 export default function SecurityBriefDownload() {

@@ -39,9 +39,9 @@ export default function Home() {
             </div>
           </div>
           <div className="relative w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 mt-12 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-3 gap-8">
-            <div><p className="heading-card text-white">&lt;380ms p95 Inference</p></div>
-            <div><p className="heading-card text-white">99.4% Schema &amp; FHIR Fidelity</p></div>
-            <div><p className="heading-card text-white">Zero-Data-Retention • HIPAA-Ready</p></div>
+            <div><p className="heading-card text-white">Evidence-linked outputs</p></div>
+            <div><p className="heading-card text-white">Deployment-aware controls</p></div>
+            <div><p className="heading-card text-white">Standards-based workflows</p></div>
           </div>
         </section>
 
@@ -96,11 +96,11 @@ export default function Home() {
                   <div className="flex size-10 items-center justify-center rounded-lg bg-slate-900 text-white"><ShieldCheck size={18} /></div>
                   <h3 className="heading-card mt-6">MLOps, Private VPC &amp; Governance</h3>
                   <p className="mt-3 leading-7 text-slate-600">Deploy, monitor, evaluate, and govern models across private, compliant infrastructure.</p>
-                  <div className="mt-5 text-xs font-semibold text-slate-400">OBSERVABILITY • RBAC • SOC 2 &amp; HIPAA READY</div>
+                  <div className="mt-5 text-xs font-semibold text-slate-400">OBSERVABILITY • RBAC • DEPLOYMENT CONTROL MAPPING</div>
                 </div>
                 <div className="grid w-full gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200 font-mono text-xs sm:grid-cols-3 lg:w-[520px]">
-                  <div className="bg-slate-50 px-4 py-4"><span className="text-slate-400">p95 Latency</span><p className="mt-1 font-semibold text-slate-800">312ms</p></div>
-                  <div className="bg-slate-50 px-4 py-4"><span className="text-slate-400">Retention</span><p className="mt-1 font-semibold text-slate-800">Zero-Data (ZDR)</p></div>
+                  <div className="bg-slate-50 px-4 py-4"><span className="text-slate-400">Performance</span><p className="mt-1 font-semibold text-slate-800">Workload-specific</p></div>
+                  <div className="bg-slate-50 px-4 py-4"><span className="text-slate-400">Retention</span><p className="mt-1 font-semibold text-slate-800">Contract &amp; deployment</p></div>
                   <div className="bg-slate-50 px-4 py-4"><span className="text-slate-400">Deployment</span><p className="mt-1 font-semibold text-slate-800">Private VPC / Helm</p></div>
                 </div>
               </Link>
@@ -140,13 +140,13 @@ export default function Home() {
                   <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-slate-400">Production AI / ML Engineering</p>
                   <h3 className="heading-card mt-4">Systems built for throughput, traceability, and change</h3>
                   <p className="mt-3 text-sm leading-7 text-slate-600">Domain fine-tuning, low-latency inference, hybrid retrieval, schema enforcement, and private-cluster MLOps led with reproducible engineering discipline.</p>
-                  <div className="mt-5 flex gap-4 text-xs font-semibold text-[#4F46E5]"><a href="#" className="hover:underline">GitHub</a><a href="#" className="hover:underline">LinkedIn</a></div>
+                  <div className="mt-5 flex gap-4 text-xs font-semibold text-[#4F46E5]"><Link href="/about" className="hover:underline">About clinIQ</Link></div>
                 </article>
                 <article className="rounded-2xl border border-slate-200 bg-[#FAFAFB] p-6">
                   <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-slate-400">Medical Informatics</p>
                   <h3 className="heading-card mt-4">Clinical fluency across standards and governance</h3>
                   <p className="mt-3 text-sm leading-7 text-slate-600">HL7 FHIR R4, SNOMED CT, ICD-10, clinical provenance, human review, and regulated data workflows designed with deep domain context.</p>
-                  <div className="mt-5 flex gap-4 text-xs font-semibold text-[#4F46E5]"><a href="#" className="hover:underline">LinkedIn</a><Link href="/research" className="hover:underline">Publications / Research</Link></div>
+                  <div className="mt-5 flex gap-4 text-xs font-semibold text-[#4F46E5]"><Link href="/research" className="hover:underline">Technical research</Link></div>
                 </article>
               </div>
             </div>

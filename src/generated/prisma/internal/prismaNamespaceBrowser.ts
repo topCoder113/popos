@@ -58,6 +58,8 @@ export const ModelName = {
   Organization: 'Organization',
   Membership: 'Membership',
   OrganizationInvitation: 'OrganizationInvitation',
+  Document: 'Document',
+  DocumentUploadIntent: 'DocumentUploadIntent',
   AuditEvent: 'AuditEvent'
 } as const
 
@@ -168,6 +170,46 @@ export const OrganizationInvitationScalarFieldEnum = {
 } as const
 
 export type OrganizationInvitationScalarFieldEnum = (typeof OrganizationInvitationScalarFieldEnum)[keyof typeof OrganizationInvitationScalarFieldEnum]
+
+
+export const DocumentScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  uploadedById: 'uploadedById',
+  fileName: 'fileName',
+  storageObjectPath: 'storageObjectPath',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  uploadedAt: 'uploadedAt',
+  deletedAt: 'deletedAt',
+  deletedById: 'deletedById'
+} as const
+
+export type DocumentScalarFieldEnum = (typeof DocumentScalarFieldEnum)[keyof typeof DocumentScalarFieldEnum]
+
+
+export const DocumentUploadIntentScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  initiatedById: 'initiatedById',
+  documentId: 'documentId',
+  finalizedDocumentId: 'finalizedDocumentId',
+  storageObjectPath: 'storageObjectPath',
+  fileName: 'fileName',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  status: 'status',
+  createdAt: 'createdAt',
+  expiresAt: 'expiresAt',
+  finalizedAt: 'finalizedAt',
+  cleanupRequired: 'cleanupRequired',
+  cleanupAttemptAt: 'cleanupAttemptAt',
+  cleanupAttemptCount: 'cleanupAttemptCount',
+  failureCode: 'failureCode',
+  cleanupErrorCode: 'cleanupErrorCode'
+} as const
+
+export type DocumentUploadIntentScalarFieldEnum = (typeof DocumentUploadIntentScalarFieldEnum)[keyof typeof DocumentUploadIntentScalarFieldEnum]
 
 
 export const AuditEventScalarFieldEnum = {

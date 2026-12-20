@@ -42,9 +42,9 @@ export default function AuditableRagPage() {
               </div>
             </div>
             <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-8 pt-8 mt-14 border-t border-slate-800/80">
-              <div><p className="heading-card text-white">99.4% Citation Precision</p></div>
-              <div><p className="heading-card text-white">&lt;380ms p95 Retrieval</p></div>
-              <div><p className="heading-card text-white">Zero-Data-Retention</p></div>
+              <div><p className="heading-card text-white">Source-linked claims</p></div>
+              <div><p className="heading-card text-white">Workload-specific retrieval</p></div>
+              <div><p className="heading-card text-white">Deployment-defined retention</p></div>
             </div>
           </div>
         </section>

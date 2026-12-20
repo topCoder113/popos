@@ -34,26 +34,22 @@ export default function ResearchPage() {
                   Empirical Validation Across <span className="text-slate-400">Clinical &amp; Enterprise Domains</span>
                 </h1>
                 <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                  Peer-reviewed methodologies, domain-specific evaluation benchmarks, and architectural deep dives from our ML and Medical Informatics teams.
+                  Illustrative technical notes and architecture concepts for ML, RAG, safety, and medical informatics. Publication status and benchmark evidence should be confirmed separately.
                 </p>
                 <div className="mt-8 flex flex-wrap items-center gap-4">
-                  <a href="#publications" className="flex h-12 items-center gap-2 rounded-md bg-[#4F46E5] px-5 text-sm font-semibold">Browse Publications</a>
+                  <a href="#publications" className="flex h-12 items-center gap-2 rounded-md bg-[#4F46E5] px-5 text-sm font-semibold">Browse Technical Notes</a>
                   <a href="/sandbox" className="flex h-12 items-center rounded-md border border-slate-700 px-5 text-sm font-semibold text-slate-200">Explore Sandbox</a>
                 </div>
               </div>
               <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-6 font-mono text-xs lg:col-span-6">
-                <div className="flex items-center justify-between border-b border-slate-800 pb-4"><span className="text-slate-400">BENCHMARK TELEMETRY</span><span className="text-emerald-400">HOLDOUT SET</span></div>
-                <div className="mt-5 space-y-3">
-                  <div className="flex justify-between"><span className="text-slate-400">Clinical Coding Precision</span><span>94.0%</span></div>
-                  <div className="flex justify-between"><span className="text-slate-400">Enterprise JSON Recall</span><span>94.0%</span></div>
-                  <div className="flex justify-between"><span className="text-slate-400">Citation Precision</span><span className="text-emerald-400">98.7%</span></div>
-                </div>
+                <div className="flex items-center justify-between border-b border-slate-800 pb-4"><span className="text-slate-400">CONTENT STATUS</span><span className="text-amber-300">ILLUSTRATIVE</span></div>
+                <p className="mt-5 leading-6 text-slate-400">Technical notes describe architecture patterns and evaluation considerations; they are not presented as independently published benchmark results.</p>
               </div>
             </div>
             <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-8 pt-8 mt-14 border-t border-slate-800/80">
-              <div><p className="heading-card text-white">94.2% Clinician Agreement</p></div>
-              <div><p className="heading-card text-white">98.7% Citation Precision</p></div>
-              <div><p className="heading-card text-white">6 Technical Reports</p></div>
+              <div><p className="heading-card text-white">Architecture concepts</p></div>
+              <div><p className="heading-card text-white">Evaluation considerations</p></div>
+              <div><p className="heading-card text-white">Methodology review needed</p></div>
             </div>
           </div>
         </section>
@@ -63,7 +59,7 @@ export default function ResearchPage() {
             <div className="flex items-end justify-between gap-6">
               <div>
                 <p className="eyebrow-label text-[#4F46E5]">Technical publications</p>
-                <h2 className="heading-section mt-3">Research <span className="text-slate-500">library</span></h2>
+                <h2 className="heading-section mt-3">Technical <span className="text-slate-500">notes</span></h2>
               </div>
               <BookOpen size={22} className="mb-1 hidden text-slate-300 sm:block" />
             </div>
