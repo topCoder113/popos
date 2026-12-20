@@ -35,6 +35,13 @@ enum OrganizationInvitationStatus {
   REVOKED
 }
 
+enum DocumentUploadIntentStatus {
+  PENDING
+  FINALIZED
+  FAILED
+  CANCELLED
+}
+
 model User {
   id            String    @id @default(cuid())
   name          String?
@@ -46,6 +53,9 @@ model User {
   sessions                        Session[]
   memberships                     Membership[]
   auditEvents                     AuditEvent[]             @relation("AuditActor")
+  uploadedDocuments               Document[]               @relation("DocumentUploadedBy")
+  deletedDocuments                Document[]               @relation("DocumentDeletedBy")
+  documentUploadIntents           DocumentUploadIntent[]   @relation("DocumentUploadIntentInitiatedBy")
   invitedOrganizationInvitations  OrganizationInvitation[] @relation("OrganizationInvitationInvitedBy")
   acceptedOrganizationInvitations OrganizationInvitation[] @relation("OrganizationInvitationAcceptedBy")
 
@@ -99,6 +109,8 @@ model Organization {
   memberships Membership[]
   auditEvents AuditEvent[]
   invitations OrganizationInvitation[]
+  documents   Document[]
+  documentUploadIntents DocumentUploadIntent[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -144,6 +156,56 @@ model OrganizationInvitation {
   @@unique([organizationId, email])
   @@index([organizationId, status, expiresAt])
   @@index([email, status, expiresAt])
+}
+
+model Document {
+  id                String    @id @default(cuid())
+  organizationId    String
+  uploadedById      String
+  fileName          String
+  storageObjectPath String    @unique
+  mimeType          String
+  sizeBytes         Int
+  uploadedAt        DateTime  @default(now())
+  deletedAt         DateTime?
+  deletedById       String?
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  uploadedBy   User         @relation("DocumentUploadedBy", fields: [uploadedById], references: [id], onDelete: Restrict)
+  deletedBy    User?        @relation("DocumentDeletedBy", fields: [deletedById], references: [id], onDelete: SetNull)
+  uploadIntent DocumentUploadIntent?
+
+  @@index([organizationId, uploadedAt])
+  @@index([uploadedById])
+}
+
+model DocumentUploadIntent {
+  id                  String                      @id @default(cuid())
+  organizationId      String
+  initiatedById       String
+  documentId          String                      @unique
+  finalizedDocumentId String?                     @unique
+  storageObjectPath   String                      @unique
+  fileName            String
+  mimeType            String
+  sizeBytes           Int
+  status              DocumentUploadIntentStatus  @default(PENDING)
+  createdAt           DateTime                    @default(now())
+  expiresAt           DateTime
+  finalizedAt         DateTime?
+  cleanupRequired     Boolean                     @default(false)
+  cleanupAttemptAt    DateTime?
+  cleanupAttemptCount Int                         @default(0)
+  failureCode         String?
+  cleanupErrorCode    String?
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  initiatedBy  User         @relation("DocumentUploadIntentInitiatedBy", fields: [initiatedById], references: [id], onDelete: Restrict)
+  document     Document?    @relation(fields: [finalizedDocumentId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, status, expiresAt])
+  @@index([initiatedById, createdAt])
+  @@index([cleanupRequired, cleanupAttemptAt])
 }
 
 model AuditEvent {

@@ -5,21 +5,16 @@ export type OrganizationRole = "OWNER" | "ADMIN" | "MEMBER";
 
 export class OrganizationAuthorizationError extends Error {}
 
-export async function authorizeOrganizationMutation(
+export async function authorizeOrganizationMembership(
   transaction: Prisma.TransactionClient,
+  userId: string,
   organizationId: string,
   allowedRoles: readonly OrganizationRole[],
 ) {
-  const context = await getDashboardContext();
-
-  if (context.status !== "ready") {
-    throw new OrganizationAuthorizationError();
-  }
-
   const membership = await transaction.membership.findUnique({
     where: {
       userId_organizationId: {
-        userId: context.user.id,
+        userId,
         organizationId,
       },
     },
@@ -34,9 +29,28 @@ export async function authorizeOrganizationMutation(
   }
 
   return {
-    userId: context.user.id,
+    userId,
     membership,
   };
+}
+
+export async function authorizeOrganizationMutation(
+  transaction: Prisma.TransactionClient,
+  organizationId: string,
+  allowedRoles: readonly OrganizationRole[],
+) {
+  const context = await getDashboardContext();
+
+  if (context.status !== "ready") {
+    throw new OrganizationAuthorizationError();
+  }
+
+  return authorizeOrganizationMembership(
+    transaction,
+    context.user.id,
+    organizationId,
+    allowedRoles,
+  );
 }
 
 export function canInviteOrganizationRole(
