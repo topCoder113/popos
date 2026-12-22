@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import DocumentUploadQueue from "@/components/dashboard/DocumentUploadQueue";
 
 type DocumentRecord = {
   id: string;
@@ -111,11 +112,17 @@ export default function DocumentManagement({
   const [downloadId, setDownloadId] = useState<string | null>(null);
   const [downloadError, setDownloadError] = useState("");
   const requestInFlight = useRef(false);
+  const refreshAfterCurrentRequest = useRef(false);
+  const loadFirstPageRef = useRef<(() => Promise<void>) | null>(null);
   const downloadInFlight = useRef(false);
 
   const loadDocuments = useCallback(
     async (cursor?: string) => {
       if (requestInFlight.current) {
+        if (!cursor) {
+          refreshAfterCurrentRequest.current = true;
+        }
+
         return;
       }
 
@@ -213,13 +220,25 @@ export default function DocumentManagement({
         requestInFlight.current = false;
         setLoading(false);
         setLoadingMore(false);
+
+        if (refreshAfterCurrentRequest.current) {
+          refreshAfterCurrentRequest.current = false;
+          window.setTimeout(() => {
+            void loadFirstPageRef.current?.();
+          }, 0);
+        }
       }
     },
     [organizationId],
   );
 
   useEffect(() => {
+    loadFirstPageRef.current = () => loadDocuments();
     void loadDocuments();
+
+    return () => {
+      loadFirstPageRef.current = null;
+    };
   }, [loadDocuments]);
 
   async function downloadDocument(documentId: string) {
@@ -313,6 +332,11 @@ export default function DocumentManagement({
           {downloadError}
         </p>
       )}
+
+      <DocumentUploadQueue
+        organizationId={organizationId}
+        onRefresh={() => loadDocuments()}
+      />
 
       {loading ? (
         <div
