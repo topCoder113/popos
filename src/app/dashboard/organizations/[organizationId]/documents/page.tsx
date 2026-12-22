@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import DashboardUnavailable from "@/components/dashboard/DashboardUnavailable";
 import DocumentManagement from "@/components/dashboard/DocumentManagement";
 import { getDashboardContext } from "@/lib/dashboard";
@@ -47,6 +49,13 @@ export default async function OrganizationDocumentsPage({
 
   return (
     <div>
+      <Link
+        href={`/dashboard/organizations/${encodeURIComponent(organization.id)}`}
+        className="mb-5 inline-flex h-9 items-center gap-2 rounded-lg text-sm font-medium text-slate-400 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+      >
+        <ArrowLeft size={16} aria-hidden="true" />
+        Back to organization overview
+      </Link>
       <header>
         <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#67d8f0]">
           Organization documents

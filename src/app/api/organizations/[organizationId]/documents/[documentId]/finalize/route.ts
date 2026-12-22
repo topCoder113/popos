@@ -34,6 +34,12 @@ type FinalizeRequest = {
   intentId: string;
 };
 
+type FinalizeResponse = {
+  intentId: string;
+  documentId: string;
+  status: "FINALIZED";
+};
+
 type UploadIntent = {
   id: string;
   organizationId: string;
@@ -61,6 +67,81 @@ function jsonError(
       headers: NO_CACHE_HEADERS,
     },
   );
+}
+
+function jsonFinalized(response: FinalizeResponse) {
+  return NextResponse.json(response, {
+    status: 200,
+    headers: NO_CACHE_HEADERS,
+  });
+}
+
+async function findCommittedFinalization(
+  intentId: string,
+  organizationId: string,
+  userId: string,
+  documentId: string,
+): Promise<FinalizeResponse | null> {
+  const intent = await prisma.documentUploadIntent.findUnique({
+    where: { id: intentId },
+    select: {
+      id: true,
+      organizationId: true,
+      initiatedById: true,
+      documentId: true,
+      finalizedDocumentId: true,
+      storageObjectPath: true,
+      fileName: true,
+      mimeType: true,
+      sizeBytes: true,
+      status: true,
+      finalizedAt: true,
+      document: {
+        select: {
+          id: true,
+          organizationId: true,
+          uploadedById: true,
+          storageObjectPath: true,
+          fileName: true,
+          mimeType: true,
+          sizeBytes: true,
+        },
+      },
+    },
+  });
+
+  if (
+    !intent ||
+    intent.organizationId !== organizationId ||
+    intent.initiatedById !== userId ||
+    intent.documentId !== documentId ||
+    intent.finalizedDocumentId !== documentId ||
+    intent.status !== "FINALIZED" ||
+    !intent.finalizedAt
+  ) {
+    return null;
+  }
+
+  const document = intent.document;
+
+  if (
+    !document ||
+    document.id !== documentId ||
+    document.organizationId !== organizationId ||
+    document.uploadedById !== userId ||
+    document.storageObjectPath !== intent.storageObjectPath ||
+    document.fileName !== intent.fileName ||
+    document.mimeType !== intent.mimeType ||
+    document.sizeBytes !== intent.sizeBytes
+  ) {
+    return null;
+  }
+
+  return {
+    intentId: intent.id,
+    documentId: intent.documentId,
+    status: "FINALIZED",
+  };
 }
 
 function parseFinalizeRequest(
@@ -293,6 +374,36 @@ export async function POST(
       404,
       "UPLOAD_INTENT_NOT_FOUND",
       "The upload intent was not found.",
+    );
+  }
+
+  if (intent.status === "FINALIZED") {
+    try {
+      const finalized = await findCommittedFinalization(
+        intent.id,
+        organizationId,
+        user.id,
+        documentId,
+      );
+
+      if (finalized) {
+        return jsonFinalized(finalized);
+      }
+    } catch {
+      console.error(
+        "[document-finalize] Could not verify the committed finalization.",
+      );
+      return jsonError(
+        500,
+        "UPLOAD_FINALIZATION_LOOKUP_FAILED",
+        "The existing finalization could not be verified.",
+      );
+    }
+
+    return jsonError(
+      409,
+      "UPLOAD_INTENT_NOT_PENDING",
+      "The upload intent cannot be finalized.",
     );
   }
 
@@ -568,18 +679,34 @@ export async function POST(
       });
     });
   } catch (error) {
-    if (error instanceof UploadIntentCompletionError) {
-      return jsonError(
-        409,
-        "UPLOAD_INTENT_ALREADY_FINALIZED",
-        "The upload intent cannot be finalized.",
-      );
-    }
+    const isFinalizationConflict =
+      error instanceof UploadIntentCompletionError ||
+      (error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === "P2002");
 
-    if (
-      error instanceof Prisma.PrismaClientKnownRequestError &&
-      error.code === "P2002"
-    ) {
+    if (isFinalizationConflict) {
+      try {
+        const finalized = await findCommittedFinalization(
+          intent.id,
+          organizationId,
+          user.id,
+          documentId,
+        );
+
+        if (finalized) {
+          return jsonFinalized(finalized);
+        }
+      } catch {
+        console.error(
+          "[document-finalize] Could not verify the committed finalization.",
+        );
+        return jsonError(
+          500,
+          "UPLOAD_FINALIZATION_LOOKUP_FAILED",
+          "The finalization result could not be verified.",
+        );
+      }
+
       return jsonError(
         409,
         "UPLOAD_INTENT_ALREADY_FINALIZED",
@@ -597,15 +724,9 @@ export async function POST(
     );
   }
 
-  return NextResponse.json(
-    {
-      intentId: intent.id,
-      documentId,
-      status: "FINALIZED",
-    },
-    {
-      status: 200,
-      headers: NO_CACHE_HEADERS,
-    },
-  );
+  return jsonFinalized({
+    intentId: intent.id,
+    documentId,
+    status: "FINALIZED",
+  });
 }

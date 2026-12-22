@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useEffect,
   useRef,
   useState,
   type ChangeEvent,
@@ -29,13 +30,16 @@ type QueuedFile = {
     | "ready"
     | "creating-intent"
     | "uploading"
+    | "cancelling"
     | "finalizing"
     | "uploaded"
+    | "cancelled"
     | "failed";
   error?: string;
   mimeType?: string;
   retryable?: boolean;
   finalizationUncertain?: boolean;
+  progressPercent?: number | null;
 };
 
 type UploadIntentResponse = {
@@ -56,6 +60,7 @@ class UploadWorkflowError extends Error {
   constructor(
     message: string,
     public readonly retryable: boolean,
+    public readonly cancelled = false,
   ) {
     super(message);
   }
@@ -247,10 +252,43 @@ export default function DocumentUploadQueue({
   const nextId = useRef(0);
   const filesRef = useRef<QueuedFile[]>([]);
   const processingRef = useRef(false);
+  const activeUploads = useRef(new Map<number, XMLHttpRequest>());
+  const cancellationRequested = useRef(new Set<number>());
+  const mountedRef = useRef(true);
   const [files, setFiles] = useState<QueuedFile[]>([]);
   const [isDragging, setIsDragging] = useState(false);
   const [selectionMessage, setSelectionMessage] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    const uploads = activeUploads.current;
+    const cancellations = cancellationRequested.current;
+
+    return () => {
+      mountedRef.current = false;
+
+      for (const [id, request] of uploads) {
+        cancellations.add(id);
+        request.abort();
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isProcessing) {
+      return;
+    }
+
+    function warnBeforeUnload(event: BeforeUnloadEvent) {
+      event.preventDefault();
+      event.returnValue = "";
+    }
+
+    window.addEventListener("beforeunload", warnBeforeUnload);
+    return () =>
+      window.removeEventListener("beforeunload", warnBeforeUnload);
+  }, [isProcessing]);
 
   function updateFile(
     id: number,
@@ -260,7 +298,153 @@ export default function DocumentUploadQueue({
       file.id === id ? update(file) : file,
     );
     filesRef.current = nextFiles;
-    setFiles(nextFiles);
+    if (mountedRef.current) {
+      setFiles(nextFiles);
+    }
+  }
+
+  function uploadToStorage(
+    item: QueuedFile,
+    signedUploadUrl: string,
+    mimeType: string,
+  ): Promise<void> {
+    return new Promise((resolve, reject) => {
+      const request = new XMLHttpRequest();
+      let settled = false;
+
+      const finish = (error?: UploadWorkflowError) => {
+        if (settled) {
+          return;
+        }
+
+        settled = true;
+        activeUploads.current.delete(item.id);
+        cancellationRequested.current.delete(item.id);
+
+        if (error) {
+          reject(error);
+        } else {
+          resolve();
+        }
+      };
+
+      activeUploads.current.set(item.id, request);
+      request.upload.addEventListener("progress", (event) => {
+        if (
+          !event.lengthComputable ||
+          event.total <= 0 ||
+          !mountedRef.current
+        ) {
+          return;
+        }
+
+        const progressPercent = Math.min(
+          100,
+          Math.max(0, Math.floor((event.loaded / event.total) * 100)),
+        );
+        updateFile(item.id, (file) => ({
+          ...file,
+          progressPercent,
+        }));
+      });
+      request.addEventListener("load", () => {
+        if (request.status >= 200 && request.status < 300) {
+          finish();
+          return;
+        }
+
+        if (request.status === 0) {
+          finish(
+            new UploadWorkflowError(
+              "The Storage connection was interrupted. Retry this file to request a new upload URL.",
+              true,
+            ),
+          );
+          return;
+        }
+
+        if (request.status === 413) {
+          finish(
+            new UploadWorkflowError(
+              "Storage rejected the file size. Choose a smaller file or contact your organization administrator.",
+              false,
+            ),
+          );
+          return;
+        }
+
+        const message =
+          request.status === 400 ||
+          request.status === 401 ||
+          request.status === 403 ||
+          request.status === 404 ||
+          request.status === 410
+            ? "The signed upload URL expired or was rejected. Retry this file to request a new one."
+            : `Storage rejected the upload (HTTP ${request.status}). Retry this file.`;
+
+        finish(new UploadWorkflowError(message, true));
+      });
+      request.addEventListener("error", () => {
+        finish(
+          new UploadWorkflowError(
+            "The Storage connection was interrupted. Retry this file to request a new upload URL.",
+            true,
+          ),
+        );
+      });
+      request.addEventListener("timeout", () => {
+        finish(
+          new UploadWorkflowError(
+            "The Storage request timed out. Retry this file to request a new upload URL.",
+            true,
+          ),
+        );
+      });
+      request.addEventListener("abort", () => {
+        const wasCancelled = cancellationRequested.current.delete(item.id);
+        finish(
+          new UploadWorkflowError(
+            wasCancelled
+              ? "Upload cancelled in this browser. Storage may still have received the file; no finalization was sent. Retrying starts with a new upload intent."
+              : "The Storage request was interrupted. Retry this file to request a new upload URL.",
+            true,
+            wasCancelled,
+          ),
+        );
+      });
+
+      try {
+        request.open("PUT", signedUploadUrl);
+        request.withCredentials = false;
+        request.setRequestHeader("Content-Type", mimeType);
+        request.setRequestHeader("Cache-Control", "max-age=3600");
+        request.setRequestHeader("x-upsert", "false");
+        request.send(item.file);
+      } catch {
+        finish(
+          new UploadWorkflowError(
+            "The Storage request could not be started. Retry this file to request a new upload URL.",
+            true,
+          ),
+        );
+      }
+    });
+  }
+
+  function cancelStorageUpload(id: number) {
+    const request = activeUploads.current.get(id);
+
+    if (!request) {
+      return;
+    }
+
+    cancellationRequested.current.add(id);
+    updateFile(id, (file) => ({
+      ...file,
+      status: "cancelling",
+      progressPercent: null,
+    }));
+    request.abort();
   }
 
   async function uploadFile(item: QueuedFile) {
@@ -271,6 +455,7 @@ export default function DocumentUploadQueue({
       error: undefined,
       retryable: false,
       finalizationUncertain: false,
+      progressPercent: null,
     }));
 
     try {
@@ -280,6 +465,7 @@ export default function DocumentUploadQueue({
           false,
         );
       }
+      const mimeType = item.mimeType;
 
       const intentResponse = await fetch(
         `/api/organizations/${encodeURIComponent(organizationId)}/documents/upload-intents`,
@@ -318,6 +504,10 @@ export default function DocumentUploadQueue({
         );
       }
 
+      if (!mountedRef.current) {
+        return { refresh: false };
+      }
+
       const signedUploadUrl = validateSignedUploadUrl(intent);
       stage = "storage";
       updateFile(item.id, (file) => ({
@@ -325,45 +515,10 @@ export default function DocumentUploadQueue({
         status: "uploading",
       }));
 
-      let storageResponse: Response;
+      await uploadToStorage(item, signedUploadUrl, mimeType);
 
-      try {
-        storageResponse = await fetch(signedUploadUrl, {
-          method: "PUT",
-          credentials: "omit",
-          cache: "no-store",
-          headers: {
-            "Content-Type": item.mimeType,
-            "Cache-Control": "max-age=3600",
-            "x-upsert": "false",
-          },
-          body: item.file,
-        });
-      } catch {
-        throw new UploadWorkflowError(
-          "The Storage connection was interrupted. Retry this file to request a new upload URL.",
-          true,
-        );
-      }
-
-      if (!storageResponse.ok) {
-        if (storageResponse.status === 413) {
-          throw new UploadWorkflowError(
-            "Storage rejected the file size. Choose a smaller file or contact your organization administrator.",
-            false,
-          );
-        }
-
-        const message =
-          storageResponse.status === 400 ||
-          storageResponse.status === 401 ||
-          storageResponse.status === 403 ||
-          storageResponse.status === 404 ||
-          storageResponse.status === 410
-            ? "The signed upload URL expired or was rejected. Retry this file to request a new one."
-            : `Storage rejected the upload (HTTP ${storageResponse.status}). Retry this file.`;
-
-        throw new UploadWorkflowError(message, true);
+      if (!mountedRef.current) {
+        return { refresh: false };
       }
 
       stage = "finalization";
@@ -417,6 +572,7 @@ export default function DocumentUploadQueue({
         error: undefined,
         retryable: false,
         finalizationUncertain: false,
+        progressPercent: null,
       }));
 
       return { refresh: true };
@@ -433,13 +589,17 @@ export default function DocumentUploadQueue({
 
       updateFile(item.id, (file) => ({
         ...file,
-        status: "failed",
+        status:
+          error instanceof UploadWorkflowError && error.cancelled
+            ? "cancelled"
+            : "failed",
         error: message,
         retryable:
           error instanceof UploadWorkflowError
             ? error.retryable && !finalizationUncertain
             : !finalizationUncertain,
         finalizationUncertain,
+        progressPercent: null,
       }));
 
       return { refresh: finalizationUncertain };
@@ -452,11 +612,17 @@ export default function DocumentUploadQueue({
     }
 
     processingRef.current = true;
-    setIsProcessing(true);
+    if (mountedRef.current) {
+      setIsProcessing(true);
+    }
     let refreshRequired = false;
 
     try {
       for (const item of items) {
+        if (!mountedRef.current) {
+          break;
+        }
+
         const current = filesRef.current.find(
           (file) => file.id === item.id,
         );
@@ -464,7 +630,11 @@ export default function DocumentUploadQueue({
         if (
           !current ||
           (current.status !== "ready" &&
-            !(current.status === "failed" && current.retryable))
+            !(
+              (current.status === "failed" ||
+                current.status === "cancelled") &&
+              current.retryable
+            ))
         ) {
           continue;
         }
@@ -474,10 +644,12 @@ export default function DocumentUploadQueue({
       }
     } finally {
       processingRef.current = false;
-      setIsProcessing(false);
+      if (mountedRef.current) {
+        setIsProcessing(false);
+      }
     }
 
-    if (refreshRequired) {
+    if (refreshRequired && mountedRef.current) {
       await onRefresh();
     }
   }
@@ -646,6 +818,10 @@ export default function DocumentUploadQueue({
         {MAX_DOCUMENT_FILE_SIZE_MIB} MiB per file. File checks here are
         preliminary; the server validates files again.
       </p>
+      <p className="mt-2 text-xs leading-5 text-slate-500">
+        The selection is kept in this tab’s memory. Refreshing or closing
+        discards it; in-app navigation can interrupt an active upload.
+      </p>
 
       {files.some((file) => file.status === "ready") && (
         <button
@@ -679,12 +855,13 @@ export default function DocumentUploadQueue({
           {files.length > 0 && (
             <button
               type="button"
+              disabled={isProcessing}
               onClick={() => {
                 filesRef.current = [];
                 setFiles([]);
                 setSelectionMessage("All selected files were removed.");
               }}
-              className="self-start text-xs font-medium text-slate-400 underline decoration-white/20 underline-offset-4 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] sm:self-auto"
+              className="self-start text-xs font-medium text-slate-400 underline decoration-white/20 underline-offset-4 transition hover:text-white disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] sm:self-auto"
             >
               Clear selection
             </button>
@@ -733,8 +910,39 @@ export default function DocumentUploadQueue({
                         Preparing secure upload…
                       </p>
                     ) : item.status === "uploading" ? (
+                      <div className="mt-2">
+                        <p role="status" className="text-xs text-slate-300">
+                          Uploading to secure storage…
+                        </p>
+                        <progress
+                          aria-label={`Upload progress for ${item.file.name}`}
+                          aria-valuetext={
+                            item.progressPercent === null ||
+                            item.progressPercent === undefined
+                              ? "Upload progress is indeterminate"
+                              : `${item.progressPercent}% uploaded`
+                          }
+                          max={100}
+                          value={item.progressPercent ?? undefined}
+                          className="mt-2 h-2 w-full accent-[#67d8f0]"
+                        />
+                        {item.progressPercent !== null &&
+                          item.progressPercent !== undefined && (
+                            <p className="mt-1 text-xs text-slate-400">
+                              {item.progressPercent}% uploaded
+                            </p>
+                          )}
+                        <button
+                          type="button"
+                          onClick={() => cancelStorageUpload(item.id)}
+                          className="mt-2 h-8 rounded-lg border border-white/10 px-3 text-xs font-medium text-slate-200 transition hover:bg-white/[0.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+                        >
+                          Cancel upload
+                        </button>
+                      </div>
+                    ) : item.status === "cancelling" ? (
                       <p role="status" className="mt-2 text-xs text-slate-300">
-                        Uploading to secure storage…
+                        Cancelling the browser upload request…
                       </p>
                     ) : item.status === "finalizing" ? (
                       <p role="status" className="mt-2 text-xs text-slate-300">
@@ -745,6 +953,25 @@ export default function DocumentUploadQueue({
                         <CheckCircle2 size={14} aria-hidden="true" />
                         Uploaded and available
                       </p>
+                    ) : item.status === "cancelled" ? (
+                      <div>
+                        <p
+                          role="status"
+                          className="mt-2 text-xs text-amber-200"
+                        >
+                          {item.error}
+                        </p>
+                        {item.retryable && (
+                          <button
+                            type="button"
+                            disabled={isProcessing}
+                            onClick={() => void processFiles([item])}
+                            className="mt-2 h-8 rounded-lg border border-white/10 px-3 text-xs font-medium text-slate-200 transition hover:bg-white/[0.05] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+                          >
+                            Retry with a new upload intent
+                          </button>
+                        )}
+                      </div>
                     ) : (
                       <div>
                         <p
@@ -798,6 +1025,7 @@ export default function DocumentUploadQueue({
                   disabled={
                     item.status === "creating-intent" ||
                     item.status === "uploading" ||
+                    item.status === "cancelling" ||
                     item.status === "finalizing"
                   }
                   className="inline-flex h-9 shrink-0 items-center justify-center gap-2 self-start rounded-lg border border-white/10 px-3 text-xs font-medium text-slate-300 transition hover:bg-white/[0.05] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] sm:self-center"

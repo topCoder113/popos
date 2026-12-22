@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import {
   Building2,
+  FileText,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -51,11 +52,24 @@ function getInitials(name?: string, email?: string) {
 
 function Navigation({
   pathname,
+  organization,
   onNavigate,
 }: {
   pathname: string;
+  organization?: {
+    id: string;
+    name: string;
+  };
   onNavigate?: () => void;
 }) {
+  const documentsHref = organization
+    ? `/dashboard/organizations/${encodeURIComponent(organization.id)}/documents`
+    : null;
+  const documentsActive =
+    documentsHref !== null &&
+    (pathname === documentsHref ||
+      pathname.startsWith(`${documentsHref}/`));
+
   return (
     <nav aria-label="Dashboard navigation" className="space-y-1">
       {navigationItems.map((item) => {
@@ -87,6 +101,37 @@ function Navigation({
           </Link>
         );
       })}
+
+      {organization && documentsHref && (
+        <div className="mt-5 space-y-1 border-t border-white/[0.08] pt-4">
+          <p className="px-3 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-600">
+            Current organization
+          </p>
+          <p className="truncate px-3 pb-2 pt-1 text-sm font-medium text-slate-300">
+            {organization.name}
+          </p>
+          <Link
+            href={documentsHref}
+            onClick={onNavigate}
+            aria-label={`Documents for ${organization.name}`}
+            aria-current={documentsActive ? "page" : undefined}
+            className={`flex h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] ${
+              documentsActive
+                ? "bg-[#4F46E5]/15 text-white"
+                : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-100"
+            }`}
+          >
+            <FileText
+              size={18}
+              aria-hidden="true"
+              className={
+                documentsActive ? "text-[#67d8f0]" : "text-slate-500"
+              }
+            />
+            Documents
+          </Link>
+        </div>
+      )}
     </nav>
   );
 }
@@ -138,13 +183,25 @@ export default function DashboardShell({
   children,
   userName,
   userEmail,
+  organizations,
 }: {
   children: ReactNode;
   userName?: string;
   userEmail?: string;
+  organizations: Array<{
+    id: string;
+    name: string;
+  }>;
 }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const activeOrganization = organizations.find((organization) => {
+    const organizationHref = `/dashboard/organizations/${encodeURIComponent(organization.id)}`;
+    return (
+      pathname === organizationHref ||
+      pathname.startsWith(`${organizationHref}/`)
+    );
+  });
 
   return (
     <div className="min-h-screen bg-[#0B0F19] text-slate-100">
@@ -156,7 +213,10 @@ export default function DashboardShell({
           Dashboard
         </p>
         <div className="mt-3">
-          <Navigation pathname={pathname} />
+          <Navigation
+            pathname={pathname}
+            organization={activeOrganization}
+          />
         </div>
         <AccountSection name={userName} email={userEmail} />
       </aside>
@@ -214,6 +274,7 @@ export default function DashboardShell({
         <div className="mt-3">
           <Navigation
             pathname={pathname}
+            organization={activeOrganization}
             onNavigate={() => setMobileOpen(false)}
           />
         </div>

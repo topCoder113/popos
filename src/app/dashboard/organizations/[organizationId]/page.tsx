@@ -116,12 +116,20 @@ export default async function OrganizationDetailsPage({
         </section>
       </div>
 
-      <Link
-        href={`/dashboard/organizations/${organization.id}/team`}
-        className="mt-6 inline-flex h-11 items-center rounded-lg border border-white/10 px-5 text-sm font-medium text-slate-200 transition hover:bg-white/[0.04] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
-      >
-        Manage team
-      </Link>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Link
+          href={`/dashboard/organizations/${encodeURIComponent(organization.id)}/documents`}
+          className="inline-flex h-11 items-center rounded-lg bg-[#4F46E5] px-5 text-sm font-medium text-white transition hover:bg-[#4338CA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+        >
+          Documents
+        </Link>
+        <Link
+          href={`/dashboard/organizations/${encodeURIComponent(organization.id)}/team`}
+          className="inline-flex h-11 items-center rounded-lg border border-white/10 px-5 text-sm font-medium text-slate-200 transition hover:bg-white/[0.04] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+        >
+          Manage team
+        </Link>
+      </div>
     </div>
   );
 }

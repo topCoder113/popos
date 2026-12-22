@@ -17,9 +17,22 @@ export default async function DashboardLayout({
     context.status === "ready" ? context.user.name || undefined : undefined;
   const userEmail =
     context.status === "ready" ? context.user.email || undefined : undefined;
+  const organizations =
+    context.status === "ready"
+      ? context.memberships
+          .filter((membership) => membership.status === "ACTIVE")
+          .map((membership) => ({
+            id: membership.organization.id,
+            name: membership.organization.name,
+          }))
+      : [];
 
   return (
-    <DashboardShell userName={userName} userEmail={userEmail}>
+    <DashboardShell
+      userName={userName}
+      userEmail={userEmail}
+      organizations={organizations}
+    >
       {children}
     </DashboardShell>
   );
